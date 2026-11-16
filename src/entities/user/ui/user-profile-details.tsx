@@ -1,19 +1,15 @@
 import { CheckCircle2, User } from "lucide-react";
 
-import { Badge, Card, CardContent, Progress } from "@/shared/components";
+import { Badge, Card, CardContent, Progress, TitlePage } from "@/shared/components";
 
 export const UserProfileDetails = () => {
   return (
     <>
-      <div>
-        <div className="text-xs uppercase tracking-wider font-semibold text-slate-500 mb-1">
-          Учетная карточка • Категория B
-        </div>
-        <h1 className="text-2xl font-bold text-slate-900">Персональные данные учащегося</h1>
-        <p className="text-sm text-slate-500">
-          Сведения из единого реестра учащихся автошколы и параметры договора на обучение
-        </p>
-      </div>
+      <TitlePage
+        eyebrow="Расписание занятий"
+        title="Персональные данные учащегося"
+        subTitle="Сведения из единого реестра учащихся автошколы и параметры договора на обучение"
+      />
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
         <Card className="md:col-span-2 border-slate-200">
           <CardContent className="p-4 flex items-center gap-4">

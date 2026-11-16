@@ -8,17 +8,17 @@ export const navigationItems = [
   },
   {
     title: "Расписание",
-    href: "/schedule",
+    href: "/user-schedule",
     icon: CalendarDays,
   },
   {
     title: "Экзамены",
-    href: "/exams",
+    href: "/user-exams",
     icon: ClipboardList,
   },
   {
     title: "Оплата",
-    href: "/payment",
+    href: "/user-payment",
     icon: CreditCard,
   },
 ];

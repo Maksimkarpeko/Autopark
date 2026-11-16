@@ -1,8 +1,5 @@
 "use client";
-import {
-  Pencil,
-  Save,
-} from "lucide-react";
+import { Pencil, Save } from "lucide-react";
 import { useState } from "react";
 
 import { EditUserProfile } from "@/features/edit-user-profile";
@@ -11,13 +8,13 @@ import {
   UserProfileDocument,
   UserProfileDocumentFooter,
 } from "@/entities/user";
-import { Button } from "@/shared/components";
+import { Button, Container } from "@/shared/components";
 
 export const UserProfile = () => {
   const [isEditing, setIsEditing] = useState(false);
 
   return (
-    <div className="max-w-5xl mx-auto p-6 space-y-6 bg-slate-50 min-h-screen text-slate-800">
+    <Container>
       <UserProfileDetails />
       <EditUserProfile isEditing={isEditing} setIsEditing={setIsEditing} />
       <UserProfileDocument />
@@ -44,6 +41,6 @@ export const UserProfile = () => {
           </Button>
         )}
       </div>
-    </div>
+    </Container>
   );
 };
