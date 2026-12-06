@@ -6,11 +6,11 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/shared/c
 import type { ExamResult, ExamResultsSummary } from "@/entities/exam";
 import type { PropsWithChildren } from "react";
 
-
 type ExamResultsTableProps = {
   results: ExamResult[];
   summary: ExamResultsSummary;
   summaryLabels: { passed: string; pending: string; total: string };
+  columnLabels: { date: string; type: string; title: string; result: string; comment: string };
   title: string;
   signatureNote: string;
   updatedAt: string;
@@ -18,6 +18,7 @@ type ExamResultsTableProps = {
 
 export const ExamResultsTable = ({
   children,
+  columnLabels,
   results,
   signatureNote,
   summary,
@@ -44,7 +45,8 @@ export const ExamResultsTable = ({
           </span>
           <span className="text-slate-300">|</span>
           <span>
-            {summaryLabels.pending}: <b className="font-semibold text-slate-900">{summary.pending}</b>
+            {summaryLabels.pending}:{" "}
+            <b className="font-semibold text-slate-900">{summary.pending}</b>
           </span>
         </div>
       </CardHeader>
@@ -57,19 +59,19 @@ export const ExamResultsTable = ({
             <thead>
               <tr className="bg-slate-50">
                 <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  Дата
+                  {columnLabels.date}
                 </th>
                 <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  Тип
+                  {columnLabels.type}
                 </th>
                 <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  Название / тема
+                  {columnLabels.title}
                 </th>
                 <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  Результат
+                  {columnLabels.result}
                 </th>
                 <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  Комментарий / балл
+                  {columnLabels.comment}
                 </th>
               </tr>
             </thead>

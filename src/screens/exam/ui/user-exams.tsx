@@ -2,13 +2,7 @@
 import { useState } from "react";
 
 import { ExamResultsTable, ExamSessionsTable } from "@/widgets/exam";
-import {
-  examResults,
-  examResultsFilters,
-  examSessions,
-  upcomingExam,
-  UpcomingExamCard,
-} from "@/entities/exam";
+import { examResults, examSessions, upcomingExam, UpcomingExamCard } from "@/entities/exam";
 import { Container, TabsFilters, TitlePage } from "@/shared/components";
 
 import type { ExamResultsSummary } from "@/entities/exam";
@@ -46,19 +40,21 @@ export const UserExams = () => {
           sessions={examSessions}
           title={examPageText.sessionsTitle}
           asideLabel={examPageText.sessionsAside}
+          columnLabels={examPageText.sessionsTableColumns}
         />
 
         <ExamResultsTable
           results={filteredResults}
           summary={summary}
           summaryLabels={examPageText.resultsSummaryLabels}
+          columnLabels={examPageText.resultsTableColumns}
           title={examPageText.resultsTitle}
           signatureNote={examPageText.resultsSignature}
           updatedAt={examPageText.resultsUpdatedAt}
         >
           <TabsFilters
             activeItem={activeFilter}
-            items={examResultsFilters}
+            items={examPageText.resultsFilters}
             onChange={setActiveFilter}
             variant="white"
           />

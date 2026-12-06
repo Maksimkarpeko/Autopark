@@ -10,3 +10,14 @@ export type Lesson = {
   location: string;
   action: string;
 };
+
+export type LessonsText = {
+  practice: string;
+  theory: string;
+  completed: string;
+  scheduled: string;
+  protocol: string;
+  details: string;
+  emptyTitle: string;
+  emptyHint: string;
+};

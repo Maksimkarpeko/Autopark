@@ -12,25 +12,37 @@ import {
 } from "lucide-react";
 import { useForm } from "react-hook-form";
 
-import {
-  Badge,
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  Input,
-} from "@/shared/components";
+import { Badge, Card, CardContent, CardHeader, CardTitle, Input } from "@/shared/components";
 
 import type { FC } from "react";
 
 import { userProfileSchema, type UserProfileFormValues } from "../schema/user-schema";
 
+export type EditUserProfileText = {
+  blockTitle: string;
+  editing: string;
+  readonly: string;
+  fields: {
+    fullName: string;
+    birthDate: string;
+    phone: string;
+    email: string;
+    address: string;
+    passport: string;
+    medicalCert: string;
+  };
+  medicalValid: string;
+  medicalExpiry: string;
+  medicalRemaining: string;
+};
+
 type EditUserProfileProps = {
   isEditing: boolean;
   setIsEditing: (value: boolean) => void;
+  text: EditUserProfileText;
 };
 
-export const EditUserProfile: FC<EditUserProfileProps> = ({ isEditing, setIsEditing }) => {
+export const EditUserProfile: FC<EditUserProfileProps> = ({ isEditing, setIsEditing, text }) => {
   const {
     register,
     handleSubmit,
@@ -53,16 +65,12 @@ export const EditUserProfile: FC<EditUserProfileProps> = ({ isEditing, setIsEdit
     setIsEditing(false);
   };
   return (
-    <form
-      onSubmit={handleSubmit(onSubmit)}
-    >
+    <form onSubmit={handleSubmit(onSubmit)}>
       <Card className="border-slate-200">
         <CardHeader className="flex flex-row items-center justify-between pb-2 border-b border-slate-100">
           <div className="flex items-center gap-2">
             <User className="w-5 h-5 text-slate-600" />
-            <CardTitle className="text-base font-bold">
-              Блок 1. Основные сведения учащегося
-            </CardTitle>
+            <CardTitle className="text-base font-bold">{text.blockTitle}</CardTitle>
           </div>
           <Badge variant="outline" className="text-xs text-slate-500 gap-1 border-slate-300">
             {isEditing ? (
@@ -70,14 +78,14 @@ export const EditUserProfile: FC<EditUserProfileProps> = ({ isEditing, setIsEdit
             ) : (
               <Lock className="w-3 h-3" />
             )}
-            {isEditing ? "Режим редактирования" : "только чтение"}
+            {isEditing ? text.editing : text.readonly}
           </Badge>
         </CardHeader>
 
         <CardContent className="pt-4 space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-1">
-              <label className="text-xs text-slate-500 font-medium">Фамилия, имя, отчество</label>
+              <label className="text-xs text-slate-500 font-medium">{text.fields.fullName}</label>
               <div className="relative">
                 <Input
                   {...register("fullName")}
@@ -90,7 +98,7 @@ export const EditUserProfile: FC<EditUserProfileProps> = ({ isEditing, setIsEdit
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs text-slate-500 font-medium">Дата рождения</label>
+              <label className="text-xs text-slate-500 font-medium">{text.fields.birthDate}</label>
               <div className="relative">
                 <Input
                   {...register("birthDate")}
@@ -105,7 +113,7 @@ export const EditUserProfile: FC<EditUserProfileProps> = ({ isEditing, setIsEdit
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs text-slate-500 font-medium">Номер телефона</label>
+              <label className="text-xs text-slate-500 font-medium">{text.fields.phone}</label>
               <div className="relative">
                 <Input
                   {...register("phone")}
@@ -118,7 +126,7 @@ export const EditUserProfile: FC<EditUserProfileProps> = ({ isEditing, setIsEdit
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs text-slate-500 font-medium">Электронная почта</label>
+              <label className="text-xs text-slate-500 font-medium">{text.fields.email}</label>
               <div className="relative">
                 <Input
                   {...register("email")}
@@ -132,9 +140,7 @@ export const EditUserProfile: FC<EditUserProfileProps> = ({ isEditing, setIsEdit
           </div>
 
           <div className="space-y-1">
-            <label className="text-xs text-slate-500 font-medium">
-              Адрес регистрации по паспорту
-            </label>
+            <label className="text-xs text-slate-500 font-medium">{text.fields.address}</label>
             <div className="relative">
               <Input
                 {...register("address")}
@@ -148,7 +154,7 @@ export const EditUserProfile: FC<EditUserProfileProps> = ({ isEditing, setIsEdit
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-1">
-              <label className="text-xs text-slate-500 font-medium">Паспорт гражданина РФ</label>
+              <label className="text-xs text-slate-500 font-medium">{text.fields.passport}</label>
               <div className="relative">
                 <Input
                   {...register("passport")}
@@ -164,7 +170,7 @@ export const EditUserProfile: FC<EditUserProfileProps> = ({ isEditing, setIsEdit
           <div className="p-3 bg-slate-50 rounded-lg border border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
             <div className="space-y-1 flex-1">
               <span className="text-xs text-slate-500 font-medium block">
-                Медицинская справка (форма № 003-В/у)
+                {text.fields.medicalCert}
               </span>
               <div className="flex items-center gap-2">
                 <ShieldAlert className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -180,11 +186,10 @@ export const EditUserProfile: FC<EditUserProfileProps> = ({ isEditing, setIsEdit
             </div>
             <div className="text-xs text-slate-500 text-right">
               <Badge variant="secondary" className="bg-emerald-100 text-emerald-800 mb-1">
-                Действительна
+                {text.medicalValid}
               </Badge>
               <div>
-                Срок действия: до 20.01.2025{" "}
-                <span className="text-slate-400">(осталось 8 месяцев)</span>
+                {text.medicalExpiry} <span className="text-slate-400">{text.medicalRemaining}</span>
               </div>
             </div>
           </div>

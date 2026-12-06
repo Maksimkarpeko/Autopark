@@ -25,10 +25,3 @@ export const resultTypeLabels: Record<ExamResultType, string> = {
   practice: "Практика",
   exam: "Экзамен",
 };
-
-export const examResultsFilters: { id: ExamResultType | "all"; label: string }[] = [
-  { id: "all", label: "Все результаты" },
-  { id: "theory", label: "Теоретические занятия" },
-  { id: "practice", label: "Практические занятия" },
-  { id: "exam", label: "Экзамены" },
-];

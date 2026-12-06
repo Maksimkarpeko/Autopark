@@ -13,7 +13,7 @@ export const StatisticCard: FC<StatsType> = ({
 }) => {
   const Icon = icon;
   return (
-    <Card key={title}>
+    <Card key={title} className="h-full">
       <CardContent className="space-y-3 p-4">
         <div className="flex items-center justify-between">
           <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">

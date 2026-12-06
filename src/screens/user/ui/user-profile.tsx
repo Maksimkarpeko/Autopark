@@ -10,36 +10,44 @@ import {
 } from "@/entities/user";
 import { Button, Container } from "@/shared/components";
 
+import { userProfilePageText } from "../constants/user-profile-page-text";
+
 export const UserProfile = () => {
   const [isEditing, setIsEditing] = useState(false);
 
   return (
-    <Container>
-      <UserProfileDetails />
-      <EditUserProfile isEditing={isEditing} setIsEditing={setIsEditing} />
-      <UserProfileDocument />
-      <UserProfileDocumentFooter />
+    <Container className="max-w-6xl">
+      <div className="space-y-5">
+        <UserProfileDetails text={userProfilePageText.details} />
+        <EditUserProfile
+          isEditing={isEditing}
+          setIsEditing={setIsEditing}
+          text={userProfilePageText.edit}
+        />
+        <UserProfileDocument text={userProfilePageText.document} />
+        <UserProfileDocumentFooter text={userProfilePageText.documentFooter} />
 
-      <div className="flex justify-end pt-2">
-        {isEditing ? (
-          <Button
-            type="submit"
-            className="gap-2 bg-emerald-600 hover:bg-emerald-700 text-white"
-            onClick={() => setIsEditing(false)}
-          >
-            <Save className="w-4 h-4" />
-            Сохранить
-          </Button>
-        ) : (
-          <Button
-            type="button"
-            onClick={() => setIsEditing(true)}
-            className="gap-2 bg-slate-900 hover:bg-slate-800 text-white"
-          >
-            <Pencil className="w-4 h-4" />
-            Редактировать
-          </Button>
-        )}
+        <div className="flex justify-end pt-2">
+          {isEditing ? (
+            <Button
+              type="submit"
+              className="gap-2 bg-emerald-600 hover:bg-emerald-700 text-white"
+              onClick={() => setIsEditing(false)}
+            >
+              <Save className="w-4 h-4" />
+              {userProfilePageText.actions.save}
+            </Button>
+          ) : (
+            <Button
+              type="button"
+              onClick={() => setIsEditing(true)}
+              className="gap-2 bg-slate-900 hover:bg-slate-800 text-white"
+            >
+              <Pencil className="w-4 h-4" />
+              {userProfilePageText.actions.edit}
+            </Button>
+          )}
+        </div>
       </div>
     </Container>
   );

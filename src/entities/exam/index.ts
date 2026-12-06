@@ -1,11 +1,6 @@
 export { examResults } from "./data/exam-results-data";
 export { examSessions, upcomingExam } from "./data/exam-sessions-data";
-export {
-  accessStatusMeta,
-  examResultsFilters,
-  resultStatusMeta,
-  resultTypeLabels,
-} from "./constants/exam-labels";
+export { accessStatusMeta, resultStatusMeta, resultTypeLabels } from "./constants/exam-labels";
 export type {
   ExamAccessStatus,
   ExamDetail,

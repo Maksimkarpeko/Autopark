@@ -9,9 +9,15 @@ type ExamSessionsTableProps = {
   sessions: ExamSession[];
   title: string;
   asideLabel: string;
+  columnLabels: { dateTime: string; title: string; location: string; status: string };
 };
 
-export const ExamSessionsTable = ({ asideLabel, sessions, title }: ExamSessionsTableProps) => {
+export const ExamSessionsTable = ({
+  asideLabel,
+  columnLabels,
+  sessions,
+  title,
+}: ExamSessionsTableProps) => {
   return (
     <Card>
       <CardHeader className="grid-cols-[1fr_auto] items-center">
@@ -30,16 +36,16 @@ export const ExamSessionsTable = ({ asideLabel, sessions, title }: ExamSessionsT
             <thead>
               <tr className="bg-slate-50">
                 <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  Дата и время
+                  {columnLabels.dateTime}
                 </th>
                 <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  Наименование испытания
+                  {columnLabels.title}
                 </th>
                 <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  Локация / база
+                  {columnLabels.location}
                 </th>
                 <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  Статус допуска
+                  {columnLabels.status}
                 </th>
               </tr>
             </thead>

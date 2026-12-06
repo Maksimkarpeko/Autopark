@@ -8,6 +8,7 @@ import { stats } from "@/entities/statistics";
 import { Card, CardContent, Container, TabsFilters, TitlePage } from "shared/components";
 
 import { lessonPeriodFilters, lessonTypeFilters } from "../constants/schedule-filters";
+import { schedulePageText } from "../constants/schedule-page-text";
 
 export const UserSchedule = () => {
   const [activeTab, setActiveTab] = useState<string>("upcoming");
@@ -25,14 +26,14 @@ export const UserSchedule = () => {
   });
 
   return (
-    <Container>
-      <div className="mx-auto max-w-350 space-y-5">
-        <TitlePage eyebrow="Учётная карточка • Категория B" title="Расписание занятий" />
+    <Container className="max-w-6xl">
+      <div className="space-y-5">
+        <TitlePage eyebrow={schedulePageText.eyebrow} title={schedulePageText.title} />
 
         <DashboardStatistics stats={stats} />
 
         <Card>
-          <CardContent className="flex flex-col justify-between gap-3 p-3 lg:flex-row lg:items-center">
+          <CardContent className="flex flex-col justify-between gap-3 p-4 lg:flex-row lg:items-center">
             <TabsFilters
               activeItem={activeTab}
               items={lessonPeriodFilters}
@@ -40,7 +41,9 @@ export const UserSchedule = () => {
             />
 
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-medium text-muted-foreground">Фильтр типа:</span>
+              <span className="text-xs font-medium text-muted-foreground">
+                {schedulePageText.typeFilterLabel}
+              </span>
 
               <TabsFilters
                 activeItem={activeFilter}
@@ -52,7 +55,7 @@ export const UserSchedule = () => {
           </CardContent>
         </Card>
 
-        <DashboardLessons filteredLessons={filteredLessons} />
+        <DashboardLessons filteredLessons={filteredLessons} text={schedulePageText.lessons} />
       </div>
     </Container>
   );

@@ -10,14 +10,15 @@ import {
 
 import { Badge, Card, CardContent, Button } from "@/shared/components";
 
-import type { Lesson } from "../types/lesson-types";
+import type { Lesson, LessonsText } from "../types/lesson-types";
 import type { FC } from "react";
 
 type LessonCardProps = {
   lesson: Lesson;
+  text: LessonsText;
 };
 
-export const LessonCard: FC<LessonCardProps> = ({ lesson }) => {
+export const LessonCard: FC<LessonCardProps> = ({ lesson, text }) => {
   const isPractice = lesson.type === "practice";
   const isCompleted = lesson.status === "completed";
 
@@ -44,7 +45,7 @@ export const LessonCard: FC<LessonCardProps> = ({ lesson }) => {
                     : "bg-emerald-100 text-emerald-800 hover:bg-emerald-100"
                 }
               >
-                {isPractice ? "Практика" : "Теория"}
+                {isPractice ? text.practice : text.theory}
               </Badge>
 
               <Badge
@@ -55,7 +56,7 @@ export const LessonCard: FC<LessonCardProps> = ({ lesson }) => {
                     : "bg-blue-100 text-blue-800 hover:bg-blue-100"
                 }
               >
-                {isCompleted ? "Проведено" : "Запланировано"}
+                {isCompleted ? text.completed : text.scheduled}
               </Badge>
             </div>
 
@@ -83,10 +84,10 @@ export const LessonCard: FC<LessonCardProps> = ({ lesson }) => {
             {isCompleted ? (
               <Button variant="secondary" size="sm">
                 <MessageSquare size={14} />
-                Протокол
+                {text.protocol}
               </Button>
             ) : (
-              <Button size="sm">Подробнее</Button>
+              <Button size="sm">{text.details}</Button>
             )}
           </div>
         </CardContent>
