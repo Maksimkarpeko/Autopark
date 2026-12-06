@@ -3,9 +3,11 @@ import { useState } from "react";
 
 import { DashboardLessons } from "@/widgets/lessons";
 import { DashboardStatistics } from "@/widgets/statistics";
-import { lessons, TabsFiltersLessons } from "@/entities/lessons";
-import { stats } from "@/entities/statistics/data/stats";
-import { Container, TitlePage } from "shared/components";
+import { lessons } from "@/entities/lessons";
+import { stats } from "@/entities/statistics";
+import { Card, CardContent, Container, TabsFilters, TitlePage } from "shared/components";
+
+import { lessonPeriodFilters, lessonTypeFilters } from "../constants/schedule-filters";
 
 export const UserSchedule = () => {
   const [activeTab, setActiveTab] = useState<string>("upcoming");
@@ -29,12 +31,26 @@ export const UserSchedule = () => {
 
         <DashboardStatistics stats={stats} />
 
-        <TabsFiltersLessons
-          activeTab={activeTab}
-          setActiveTab={setActiveTab}
-          activeFilter={activeFilter}
-          setActiveFilter={setActiveFilter}
-        />
+        <Card>
+          <CardContent className="flex flex-col justify-between gap-3 p-3 lg:flex-row lg:items-center">
+            <TabsFilters
+              activeItem={activeTab}
+              items={lessonPeriodFilters}
+              onChange={setActiveTab}
+            />
+
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-medium text-muted-foreground">Фильтр типа:</span>
+
+              <TabsFilters
+                activeItem={activeFilter}
+                items={lessonTypeFilters}
+                onChange={setActiveFilter}
+                variant="green"
+              />
+            </div>
+          </CardContent>
+        </Card>
 
         <DashboardLessons filteredLessons={filteredLessons} />
       </div>
