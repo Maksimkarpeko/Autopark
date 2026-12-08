@@ -27,7 +27,7 @@ export const SignUpForm = () => {
 
   const onRegistrationSubmit = async (data: SignUpFormValues) => {
     console.log("Registration:", data);
-    await mockAuth();
+    await mockAuth("User");
     route.push("/user-profile");
     // TODO: API request for registration
   };

@@ -27,7 +27,7 @@ export const SignInForm = () => {
 
   const onLoginSubmit = async (data: SignInFormValues) => {
     console.log("Login:", data);
-    await mockAuth();
+    await mockAuth("User");
     route.push("/user-profile");
 
     // TODO: API request for login

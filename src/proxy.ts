@@ -1,0 +1,47 @@
+import { NextResponse, type NextRequest } from "next/server";
+
+import { RoleAccess } from "@/shared/config/role-access";
+import { isUserRole } from "@/shared/config/role-type";
+
+export function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+  const token = request.cookies.get("token")?.value;
+
+  if (pathname === "/") {
+    if (isUserRole(token)) {
+      return NextResponse.redirect(new URL("/user-profile", request.url));
+    }
+
+    return NextResponse.next();
+  }
+
+  const protectedPathname = Object.entries(RoleAccess).find(
+    ([route]) => pathname === route || pathname.startsWith(`${route}/`),
+  );
+
+  if (!protectedPathname) {
+    return NextResponse.next();
+  }
+
+  if (!isUserRole(token)) {
+    return NextResponse.redirect(new URL("/login", request.url));
+  }
+
+  const [, allowedRoles] = protectedPathname;
+
+  if (!allowedRoles.includes(token)) {
+    return NextResponse.redirect(new URL("/forbidden", request.url));
+  }
+
+  return NextResponse.next();
+}
+
+export const config = {
+  matcher: [
+    "/",
+    "/user-profile/:path*",
+    "/user-exams/:path*",
+    "/user-payment/:path*",
+    "/user-schedule/:path*",
+  ],
+};

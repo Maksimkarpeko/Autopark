@@ -1,10 +1,12 @@
 "use server";
 import { cookies } from "next/headers";
 
-export const mockAuth = async () => {
+import type { UserRole } from "@/shared/config/role-type";
+
+export const mockAuth = async (role: UserRole) => {
   const cookiesStore = await cookies();
 
-  cookiesStore.set("token", "user", {
+  cookiesStore.set("token", role, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",

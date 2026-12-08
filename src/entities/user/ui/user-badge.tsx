@@ -1,5 +1,6 @@
+"use client";
 import { LogOut, UserRound } from "lucide-react";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/shared/components/ui/avatar";
 import {
@@ -8,6 +9,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/shared/components/ui/dropdown-menu";
+import { logOut } from "@/shared/utils/log-out";
 
 type UserBadgeProps = {
   name: string;
@@ -16,6 +18,13 @@ type UserBadgeProps = {
 };
 
 export const UserBadge = ({ name, role, avatarUrl }: UserBadgeProps) => {
+  const navigate = useRouter();
+
+  const HandelLogOut = async () => {
+    await logOut();
+    return navigate.push("/");
+  };
+
   return (
     <div className="flex items-center gap-3">
       <div className="flex flex-col items-end">
@@ -23,7 +32,6 @@ export const UserBadge = ({ name, role, avatarUrl }: UserBadgeProps) => {
 
         <span className="text-sm text-muted-foreground">{role}</span>
       </div>
-
       <DropdownMenu>
         <DropdownMenuTrigger>
           <Avatar className="size-12 border-primary cursor-pointer border-2 ">
@@ -37,20 +45,20 @@ export const UserBadge = ({ name, role, avatarUrl }: UserBadgeProps) => {
             </AvatarFallback>
           </Avatar>
         </DropdownMenuTrigger>
-
         <DropdownMenuContent align="end" className="w-44">
-          <DropdownMenuItem>
-            <Link href="/user-profile" className="cursor-pointer">
-              <div className={"flex gap-1.5"}>
-                <div>
-                  <UserRound className="mr-2 size-4" />
-                </div>
-                <p className="block">Профиль</p>
+          <DropdownMenuItem
+            onClick={() => navigate.push("/user-profile")}
+            className={"cursor-pointer"}
+          >
+            <div className={"flex gap-1.5"}>
+              <div>
+                <UserRound className="mr-2 size-4" />
               </div>
-            </Link>
+              <p className="block">Профиль</p>
+            </div>
           </DropdownMenuItem>
 
-          <DropdownMenuItem className="cursor-pointer">
+          <DropdownMenuItem className="cursor-pointer" onClick={HandelLogOut}>
             <LogOut className="mr-2 size-4" />
             Выйти
           </DropdownMenuItem>
