@@ -11,6 +11,8 @@ import {
 } from "@/shared/components/ui/dropdown-menu";
 import { logOut } from "@/shared/utils/log-out";
 
+import { userBadgeText } from "../constants/user-badge-text";
+
 type UserBadgeProps = {
   name: string;
   role: string;
@@ -54,13 +56,13 @@ export const UserBadge = ({ name, role, avatarUrl }: UserBadgeProps) => {
               <div>
                 <UserRound className="mr-2 size-4" />
               </div>
-              <p className="block">Профиль</p>
+              <p className="block">{userBadgeText.profile}</p>
             </div>
           </DropdownMenuItem>
 
           <DropdownMenuItem className="cursor-pointer" onClick={HandelLogOut}>
             <LogOut className="mr-2 size-4" />
-            Выйти
+            {userBadgeText.logout}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

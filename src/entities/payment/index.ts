@@ -1,5 +1,6 @@
 export { paymentDetails, paymentSummary, paymentTransactions } from "./data/payment-data";
 export { paymentStatusMeta, paymentToneClasses } from "./constants/payment-labels";
+export { paymentText } from "./constants/payment-text";
 export type {
   PaymentDetail,
   PaymentDetailId,

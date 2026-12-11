@@ -3,21 +3,21 @@ import { CheckCircle2 } from "lucide-react";
 import { Card, CardContent } from "@/shared/components";
 
 import { roles } from "../constants/data";
+import { welcomePageText } from "../constants/welcome-page-text";
 
 export const EcosystemSection = () => {
   return (
     <section className="rounded-xl border border-[#e9e8fa] bg-[#f0f1ff] p-5 sm:p-7 lg:p-8">
       <p className="text-[10px] font-semibold uppercase tracking-widest text-emerald-800">
-        Цифровая экосистема
+        {welcomePageText.ecosystem.eyebrow}
       </p>
 
       <h2 className="mt-1 text-xl font-semibold tracking-tight">
-        Единая информационная среда автошколы
+        {welcomePageText.ecosystem.title}
       </h2>
 
       <p className="mt-2 max-w-3xl text-sm leading-5 text-slate-600">
-        Автоматизация учебного процесса, управление расписанием, учёт посещаемости и успеваемости.
-        Все участники обучения получают доступ к необходимой информации в личном кабинете.
+        {welcomePageText.ecosystem.description}
       </p>
 
       <div className="mt-6 grid gap-4 lg:grid-cols-3">

@@ -36,7 +36,7 @@ export const PaymentSummaryCards = ({ summary }: PaymentSummaryCardsProps) => {
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-[0.65rem] font-medium text-slate-500">
               <span>
-                Внесено {summary.paidStages} платежа из {summary.totalStages}
+                {`${paymentPageText.stagesPaid} ${summary.paidStages} ${paymentPageText.stagesOf} ${summary.totalStages}`}
               </span>
               <span>{summary.progress}%</span>
             </div>
@@ -53,7 +53,7 @@ export const PaymentSummaryCards = ({ summary }: PaymentSummaryCardsProps) => {
         footer={
           <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
             <CalendarClock size={13} className="shrink-0" />
-            Срок 3-го платежа:
+            {paymentPageText.thirdPaymentDue}
             <span className="font-medium text-slate-900">{summary.nextPaymentDue}</span>
           </div>
         }

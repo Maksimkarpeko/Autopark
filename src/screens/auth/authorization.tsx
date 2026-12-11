@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 
 import { SignInForm, SignUpForm } from "@/features/auth";
 
+import { authorizationPageText } from "./constants/authorization-page-text";
+
 export const AuthorizationPage = () => {
   const pathname = usePathname().slice(1);
   const isRegistration = pathname === "registration";
@@ -24,25 +26,31 @@ export const AuthorizationPage = () => {
                 </Link>
 
                 <div>
-                  <p className="text-sm font-bold tracking-wide">АВТОШКОЛА</p>
-                  <p className="text-[10px] text-slate-500">Система управления обучением</p>
+                  <p className="text-sm font-bold tracking-wide">
+                    {authorizationPageText.brand.title}
+                  </p>
+                  <p className="text-[10px] text-slate-500">
+                    {authorizationPageText.brand.subtitle}
+                  </p>
                 </div>
               </div>
 
               <span className="rounded-md bg-[#eef0ff] px-3 py-1.5 text-[10px] font-medium text-slate-600">
-                Личный кабинет
+                {authorizationPageText.badge}
               </span>
             </div>
 
             <div className="mt-7">
               <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
-                {isRegistration ? "Регистрация в системе" : "Вход в систему"}
+                {isRegistration
+                  ? authorizationPageText.title.registration
+                  : authorizationPageText.title.login}
               </h1>
 
               <p className="mt-2 text-sm leading-5 text-slate-500">
                 {isRegistration
-                  ? "Создайте учетную запись для доступа к возможностям автошколы."
-                  : "Войдите в личный кабинет, чтобы продолжить работу с системой."}
+                  ? authorizationPageText.subtitle.registration
+                  : authorizationPageText.subtitle.login}
               </p>
             </div>
           </div>
@@ -55,14 +63,18 @@ export const AuthorizationPage = () => {
             <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="text-xs text-slate-500">
-                  {isRegistration ? "Уже есть учетная запись?" : "Еще нет учетной записи?"}
+                  {isRegistration
+                    ? authorizationPageText.switchPrompt.registration
+                    : authorizationPageText.switchPrompt.login}
                 </p>
 
                 <Link
                   href={isRegistration ? "/login" : "/registration"}
                   className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-primary-800 hover:text-primary-900"
                 >
-                  {isRegistration ? "Войти в личный кабинет" : "Зарегистрироваться"}
+                  {isRegistration
+                    ? authorizationPageText.switchAction.registration
+                    : authorizationPageText.switchAction.login}
 
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
@@ -76,9 +88,9 @@ export const AuthorizationPage = () => {
         </div>
 
         <p className="mt-5 text-center text-xs leading-5 text-slate-400">
-          Государственная система обучения
+          {authorizationPageText.footer.system}
           <span className="mx-2">•</span>
-          Автошкола
+          {authorizationPageText.footer.school}
         </p>
       </div>
     </main>

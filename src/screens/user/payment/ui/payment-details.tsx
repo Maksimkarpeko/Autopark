@@ -29,8 +29,7 @@ export const PaymentDetails = ({ isDetailsOpen, onToggle }: PaymentDetailsProps)
             <div>
               <p className="text-sm font-semibold text-slate-900">{paymentPageText.detailsTitle}</p>
               <p className="text-xs text-slate-500">
-                {paymentPageText.detailsSubtitle} № {paymentSummary.contractNumber} от{" "}
-                {paymentSummary.contractDate} г.
+                {`${paymentPageText.detailsSubtitle} ${paymentPageText.contractNumberPrefix} ${paymentSummary.contractNumber} ${paymentPageText.contractDatePrefix} ${paymentSummary.contractDate} ${paymentPageText.contractDateSuffix}`}
               </p>
             </div>
           </div>

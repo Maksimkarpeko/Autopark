@@ -3,6 +3,7 @@ import { ArrowRight, LockKeyhole, Mail, User } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 
+import { signUpText } from "@/features/auth";
 import { Label, Button, Input } from "@/shared/components";
 
 import type { SignUpFormValues } from "../schema/sign-up-schema";
@@ -35,22 +36,22 @@ export const SignUpForm = () => {
   return (
     <form onSubmit={handleSubmit(onRegistrationSubmit)} noValidate className="space-y-5">
       <div className="space-y-2">
-        <Label htmlFor="firstName">Имя</Label>
+        <Label htmlFor="firstName">{signUpText.firstName.label}</Label>
 
         <div className="relative">
           <User className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
 
           <Input
             id="firstName"
-            placeholder="Введите имя"
+            placeholder={signUpText.firstName.prompt}
             autoComplete="given-name"
             aria-invalid={!!errors.firstName}
             className="pl-10"
             {...register("firstName", {
-              required: "Введите имя",
+              required: signUpText.firstName.prompt,
               minLength: {
                 value: 2,
-                message: "Минимум 2 символа",
+                message: signUpText.firstName.minLength,
               },
             })}
           />
@@ -60,22 +61,22 @@ export const SignUpForm = () => {
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="lastName">Фамилия</Label>
+        <Label htmlFor="lastName">{signUpText.lastName.label}</Label>
 
         <div className="relative">
           <User className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
 
           <Input
             id="lastName"
-            placeholder="Введите фамилию"
+            placeholder={signUpText.lastName.prompt}
             autoComplete="family-name"
             aria-invalid={!!errors.lastName}
             className="pl-10"
             {...register("lastName", {
-              required: "Введите фамилию",
+              required: signUpText.lastName.prompt,
               minLength: {
                 value: 2,
-                message: "Минимум 2 символа",
+                message: signUpText.lastName.minLength,
               },
             })}
           />
@@ -85,7 +86,7 @@ export const SignUpForm = () => {
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="email">Электронная почта</Label>
+        <Label htmlFor="email">{signUpText.email.label}</Label>
 
         <div className="relative">
           <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -93,15 +94,15 @@ export const SignUpForm = () => {
           <Input
             id="email"
             type="email"
-            placeholder="example@mail.com"
+            placeholder={signUpText.email.placeholder}
             autoComplete="email"
             aria-invalid={!!errors.email}
             className="pl-10"
             {...register("email", {
-              required: "Введите электронную почту",
+              required: signUpText.email.required,
               pattern: {
                 value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                message: "Введите корректный email",
+                message: signUpText.email.invalid,
               },
             })}
           />
@@ -111,7 +112,7 @@ export const SignUpForm = () => {
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="password">Пароль</Label>
+        <Label htmlFor="password">{signUpText.password.label}</Label>
 
         <div className="relative">
           <LockKeyhole className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -119,15 +120,15 @@ export const SignUpForm = () => {
           <Input
             id="password"
             type="password"
-            placeholder="Введите пароль"
+            placeholder={signUpText.password.placeholder}
             autoComplete="new-password"
             aria-invalid={!!errors.password}
             className="pl-10"
             {...register("password", {
-              required: "Введите пароль",
+              required: signUpText.password.required,
               minLength: {
                 value: 8,
-                message: "Пароль должен содержать минимум 8 символов",
+                message: signUpText.password.minLength,
               },
             })}
           />
@@ -135,7 +136,7 @@ export const SignUpForm = () => {
 
         {errors.password && <p className="text-xs text-red-500">{errors.password.message}</p>}
 
-        <p className="text-xs text-slate-500">Используйте не менее 8 символов.</p>
+        <p className="text-xs text-slate-500">{signUpText.password.hint}</p>
       </div>
 
       <Button
@@ -143,7 +144,7 @@ export const SignUpForm = () => {
         disabled={isSubmitting}
         className="h-11 w-full bg-primary-800 text-white hover:bg-primary-900"
       >
-        {isSubmitting ? "Подождите..." : "Зарегистрироваться"}
+        {isSubmitting ? signUpText.submit.pending : signUpText.submit.action}
 
         {!isSubmitting && <ArrowRight className="ml-2 h-4 w-4" />}
       </Button>

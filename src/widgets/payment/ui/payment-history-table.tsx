@@ -5,6 +5,8 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/shared/c
 
 import type { PaymentSummary, PaymentTransaction } from "@/entities/payment";
 
+import { paymentTableText } from "../constants/payment-table-text";
+
 type PaymentHistoryTableProps = {
   transactions: PaymentTransaction[];
   summary: PaymentSummary;
@@ -16,11 +18,11 @@ export const PaymentHistoryTable = ({ summary, transactions }: PaymentHistoryTab
       <CardHeader className="grid-cols-[1fr_auto] items-center">
         <CardTitle className="flex items-center gap-2 text-sm font-semibold text-slate-900">
           <History size={16} className="text-emerald-700" />
-          История платежей и начислений
+          {paymentTableText.title}
         </CardTitle>
 
         <span className="text-right text-[0.65rem] font-medium uppercase tracking-wide text-slate-500">
-          Всего транзакций: {transactions.length}
+          {paymentTableText.transactionsCount} {transactions.length}
         </span>
       </CardHeader>
 
@@ -30,25 +32,25 @@ export const PaymentHistoryTable = ({ summary, transactions }: PaymentHistoryTab
             <thead>
               <tr className="bg-slate-50">
                 <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  Дата и время
+                  {paymentTableText.columns.dateTime}
                 </th>
                 <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  Транзакция / квитанция
+                  {paymentTableText.columns.transaction}
                 </th>
                 <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  Назначение платежа
+                  {paymentTableText.columns.purpose}
                 </th>
                 <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  Способ оплаты
+                  {paymentTableText.columns.method}
                 </th>
                 <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  Сумма
+                  {paymentTableText.columns.amount}
                 </th>
                 <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  Статус
+                  {paymentTableText.columns.status}
                 </th>
                 <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  Документ
+                  {paymentTableText.columns.document}
                 </th>
               </tr>
             </thead>
@@ -63,11 +65,13 @@ export const PaymentHistoryTable = ({ summary, transactions }: PaymentHistoryTab
 
       <CardFooter className="flex-wrap items-center justify-end gap-3 text-xs text-slate-500">
         <span>
-          Итого оплачено: <b className="font-semibold text-emerald-700">{summary.paidAmount}</b>
+          {paymentTableText.totalPaid}{" "}
+          <b className="font-semibold text-emerald-700">{summary.paidAmount}</b>
         </span>
         <span className="text-slate-300">•</span>
         <span>
-          Всего к оплате: <b className="font-semibold text-slate-900">{summary.totalPrice}</b>
+          {paymentTableText.totalDue}{" "}
+          <b className="font-semibold text-slate-900">{summary.totalPrice}</b>
         </span>
       </CardFooter>
     </Card>

@@ -2,15 +2,22 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import type { UserRole } from "@/shared/config";
+import type { FC } from "react";
+
 import { navigationItems } from "../constants/navigate-items";
 
-export const HeaderSideBar = () => {
+type HeaderSideBarProps = {
+  role: UserRole;
+};
+
+export const HeaderSideBar: FC<HeaderSideBarProps> = ({ role }) => {
   const pathname = usePathname();
 
   return (
     <aside className="flex h-[calc(100vh-4rem)] w-64 shrink-0 flex-col border-r border-gray-200 bg-white">
       <nav className="flex flex-col gap-1 p-3">
-        {navigationItems.map((item) => {
+        {navigationItems[role].map((item) => {
           const Icon = item.icon;
 
           return (

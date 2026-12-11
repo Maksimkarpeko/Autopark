@@ -5,6 +5,8 @@ import { Button } from "@/shared/components";
 import type { NotificationUIProps } from "../types/notification-types";
 import type { FC } from "react";
 
+import { NOTIFICATION_TEXT } from "../constants/notification-text";
+
 export const NotificationList: FC<
   Required<Pick<NotificationUIProps, "filterNotifications" | "closeNotification">>
 > = ({ filterNotifications = [], closeNotification }) => {
@@ -35,7 +37,7 @@ export const NotificationList: FC<
                 <Button
                   onClick={() => closeNotification(notification.id)}
                   className="shrink-0 opacity-0 transition-opacity hover:text-red-500 group-hover:opacity-100"
-                  aria-label="Удалить уведомление"
+                  aria-label={NOTIFICATION_TEXT.deleteNotification}
                 >
                   <X className="size-4" />
                 </Button>
@@ -48,7 +50,7 @@ export const NotificationList: FC<
           </div>
         ))
       ) : (
-        <div className="py-10 text-center text-sm text-slate-500">Нет новых уведомлений</div>
+        <div className="py-10 text-center text-sm text-slate-500">{NOTIFICATION_TEXT.empty}</div>
       )}
     </div>
   );

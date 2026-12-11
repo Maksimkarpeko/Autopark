@@ -1,28 +1,30 @@
 import { z } from "zod";
 
+import { signUpText } from "@/features/auth";
+
 export const signUpSchema = z.object({
   firstName: z
     .string()
     .trim()
-    .min(1, "Введите имя")
-    .min(2, "Имя должно содержать минимум 2 символа")
-    .regex(/^[\p{L}]+(?:[ '-][\p{L}]+)*$/u, "Имя содержит недопустимые символы"),
+    .min(1, signUpText.firstName.prompt)
+    .min(2, signUpText.firstName.minLengthDetailed)
+    .regex(/^[\p{L}]+(?:[ '-][\p{L}]+)*$/u, signUpText.firstName.invalid),
 
   lastName: z
     .string()
     .trim()
-    .min(1, "Введите фамилию")
-    .min(2, "Фамилия должна содержать минимум 2 символа")
-    .regex(/^[\p{L}]+(?:[ '-][\p{L}]+)*$/u, "Фамилия содержит недопустимые символы"),
+    .min(1, signUpText.lastName.prompt)
+    .min(2, signUpText.lastName.minLengthDetailed)
+    .regex(/^[\p{L}]+(?:[ '-][\p{L}]+)*$/u, signUpText.lastName.invalid),
 
-  email: z.string().trim().min(1, "Введите электронную почту").email("Введите корректный email"),
+  email: z.string().trim().min(1, signUpText.email.required).email(signUpText.email.invalid),
 
   password: z
     .string()
-    .min(1, "Введите пароль")
-    .min(8, "Пароль должен содержать минимум 8 символов")
-    .regex(/[a-zA-Zа-яА-ЯёЁ]/, "Пароль должен содержать хотя бы одну букву")
-    .regex(/\d/, "Пароль должен содержать хотя бы одну цифру"),
+    .min(1, signUpText.password.required)
+    .min(8, signUpText.password.minLength)
+    .regex(/[a-zA-Zа-яА-ЯёЁ]/, signUpText.password.letter)
+    .regex(/\d/, signUpText.password.digit),
 });
 
 export type SignUpFormValues = z.infer<typeof signUpSchema>;

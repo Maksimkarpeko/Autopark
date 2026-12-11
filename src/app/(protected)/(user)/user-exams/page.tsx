@@ -1,4 +1,4 @@
-import { UserExams } from "@/screens/exam";
+import { UserExams } from "@/screens/user";
 
 export default function Page() {
   return <UserExams />;

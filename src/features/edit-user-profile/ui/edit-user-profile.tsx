@@ -14,50 +14,32 @@ import { useForm } from "react-hook-form";
 
 import { Badge, Card, CardContent, CardHeader, CardTitle, Input } from "@/shared/components";
 
+import type { EditUserProfileData } from "../constants/edit-user-profile-data";
+import type { EditUserProfileText } from "../constants/edit-user-profile-text";
 import type { FC } from "react";
 
 import { userProfileSchema, type UserProfileFormValues } from "../schema/user-schema";
-
-export type EditUserProfileText = {
-  blockTitle: string;
-  editing: string;
-  readonly: string;
-  fields: {
-    fullName: string;
-    birthDate: string;
-    phone: string;
-    email: string;
-    address: string;
-    passport: string;
-    medicalCert: string;
-  };
-  medicalValid: string;
-  medicalExpiry: string;
-  medicalRemaining: string;
-};
 
 type EditUserProfileProps = {
   isEditing: boolean;
   setIsEditing: (value: boolean) => void;
   text: EditUserProfileText;
+  data: EditUserProfileData;
 };
 
-export const EditUserProfile: FC<EditUserProfileProps> = ({ isEditing, setIsEditing, text }) => {
+export const EditUserProfile: FC<EditUserProfileProps> = ({
+  data,
+  isEditing,
+  setIsEditing,
+  text,
+}) => {
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm<UserProfileFormValues>({
     resolver: zodResolver(userProfileSchema),
-    defaultValues: {
-      fullName: "Смирнов Алексей Владимирович",
-      birthDate: "14 мая 2004 г. (20 лет)",
-      phone: "+375 (29) 482-19-05",
-      email: "a.smirnov2004@example.com",
-      address: "г. Гомель, ул. Федюнинского, д. 9",
-      passport: "Серия 4518 № 918274, выдан РВД по г. Гомель",
-      medicalCert: "№ МС-48192 от 20.01.2024",
-    },
+    defaultValues: data,
   });
 
   const onSubmit = (data: UserProfileFormValues) => {

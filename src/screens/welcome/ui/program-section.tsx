@@ -1,21 +1,22 @@
 import { ProgramCard, PROGRAMS } from "@/entities/program";
 
+import { welcomePageText } from "../constants/welcome-page-text";
+
 export const ProgramSection = () => {
   return (
     <section id="programs">
       <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-widest text-emerald-800">
-            Учебный план
+            {welcomePageText.program.eyebrow}
           </p>
           <h2 className="mt-1 text-xl font-semibold tracking-tight">
-            Программы подготовки водителей
+            {welcomePageText.program.title}
           </h2>
         </div>
 
         <p className="max-w-md text-xs leading-5 text-slate-500">
-          Программы обучения и требования к кандидатам определяются действующими нормативными
-          правовыми актами Республики Беларусь.
+          {welcomePageText.program.description}
         </p>
       </div>
 

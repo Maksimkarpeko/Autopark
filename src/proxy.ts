@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-import { RoleAccess } from "@/shared/config/role-access";
+import { RoleAccess, RoleHome } from "@/shared/config/role-access";
 import { isUserRole } from "@/shared/config/role-type";
 
 export function proxy(request: NextRequest) {
@@ -9,7 +9,7 @@ export function proxy(request: NextRequest) {
 
   if (pathname === "/") {
     if (isUserRole(token)) {
-      return NextResponse.redirect(new URL("/user-profile", request.url));
+      return NextResponse.redirect(new URL(RoleHome[token], request.url));
     }
 
     return NextResponse.next();
@@ -43,5 +43,7 @@ export const config = {
     "/user-exams/:path*",
     "/user-payment/:path*",
     "/user-schedule/:path*",
+    "/teacher-schedule/:path*",
+    "/teacher-profile/:path*",
   ],
 };

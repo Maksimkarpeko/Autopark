@@ -1,7 +1,8 @@
 import { ShieldCheck } from "lucide-react";
 
-import { AuthActions} from "@/shared/components";
+import { AuthActions } from "@/shared/components";
 
+import { welcomePageText } from "../constants/welcome-page-text";
 import { SchoolInfoSection } from "./school-info-section";
 
 export const HeroSection = () => {
@@ -10,13 +11,11 @@ export const HeroSection = () => {
       <div className="flex flex-col justify-between gap-8 rounded-xl border border-[#eceaf8] bg-white p-6 sm:p-8">
         <div>
           <h1 className="mt-4 max-w-2xl text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">
-            Современная автошкола — обучение и цифровые сервисы
+            {welcomePageText.hero.title}
           </h1>
 
           <p className="mt-4 max-w-xl text-sm leading-6 text-slate-600">
-            Единая цифровая среда для курсантов, преподавателей и инструкторов: расписание занятий,
-            изучение Правил дорожного движения Республики Беларусь, запись на практическое вождение
-            и контроль успеваемости.
+            {welcomePageText.hero.description}
           </p>
         </div>
 
@@ -25,7 +24,7 @@ export const HeroSection = () => {
 
           <span className="flex items-center gap-1.5 text-xs text-slate-600">
             <ShieldCheck className="h-3.5 w-3.5 text-emerald-700" />
-            Обучение в РБ
+            {welcomePageText.hero.badge}
           </span>
         </div>
       </div>

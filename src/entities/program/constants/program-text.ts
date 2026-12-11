@@ -1,3 +1,8 @@
+export const PROGRAM_TEXT = {
+  theory: "Теория",
+  practice: "Практика",
+} as const;
+
 export const PROGRAMS = [
   {
     category: "МКПП / АКПП",

@@ -2,20 +2,15 @@ import { CheckCircle2, User } from "lucide-react";
 
 import { Badge, Card, CardContent, Progress, TitlePage } from "@/shared/components";
 
-export type UserProfileDetailsText = {
-  eyebrow: string;
-  title: string;
-  subtitle: string;
-  statusLabel: string;
-  statusValue: string;
-  progressTitle: string;
-};
+import type { UserProfileDetailsData } from "../constants/user-profile-data";
+import type { UserProfileDetailsText } from "../constants/user-profile-text";
 
 type UserProfileDetailsProps = {
   text: UserProfileDetailsText;
+  data: UserProfileDetailsData;
 };
 
-export const UserProfileDetails = ({ text }: UserProfileDetailsProps) => {
+export const UserProfileDetails = ({ data, text }: UserProfileDetailsProps) => {
   return (
     <>
       <TitlePage eyebrow={text.eyebrow} title={text.title} subTitle={text.subtitle} />
@@ -30,14 +25,14 @@ export const UserProfileDetails = ({ text }: UserProfileDetailsProps) => {
               <CheckCircle2 className="w-5 h-5 text-emerald-600 absolute -bottom-1 -right-1 bg-white rounded-full" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-slate-900">Смирнов Алексей Владимирович</h2>
-              <p className="text-xs text-slate-500">Курсант филиала «Сокол» • Договор АШ-842/24</p>
+              <h2 className="text-lg font-bold text-slate-900">{data.fullName}</h2>
+              <p className="text-xs text-slate-500">{data.courseInfo}</p>
               <div className="flex gap-2 mt-2">
                 <Badge variant="secondary" className="text-xs bg-slate-100 text-slate-700">
-                  Группа 24-В
+                  {data.group}
                 </Badge>
                 <Badge variant="secondary" className="text-xs bg-slate-100 text-slate-700">
-                  МКПП
+                  {data.transmission}
                 </Badge>
               </div>
             </div>
@@ -46,7 +41,7 @@ export const UserProfileDetails = ({ text }: UserProfileDetailsProps) => {
                 {text.statusLabel}
               </div>
               <div className="text-sm font-bold text-emerald-600">{text.statusValue}</div>
-              <div className="text-xs text-slate-500">До 15.06.2024</div>
+              <div className="text-xs text-slate-500">{data.validUntil}</div>
             </div>
           </CardContent>
         </Card>
@@ -55,12 +50,12 @@ export const UserProfileDetails = ({ text }: UserProfileDetailsProps) => {
           <CardContent className="p-4 space-y-3">
             <div className="flex justify-between items-center text-xs font-medium">
               <span className="uppercase tracking-wider">{text.progressTitle}</span>
-              <span className="text-lg font-bold text-emerald-400">68%</span>
+              <span className="text-lg font-bold text-emerald-400">{data.progressPercent}%</span>
             </div>
-            <Progress value={68} className="h-2 bg-emerald-900" />
+            <Progress value={data.progressPercent} className="h-2 bg-emerald-900" />
             <div className="flex justify-between text-xs text-emerald-200 pt-1 border-t border-emerald-900">
-              <span>Теория: 92/134 ч.</span>
-              <span>Вождение: 38/56 ч.</span>
+              <span>{data.theory}</span>
+              <span>{data.driving}</span>
             </div>
           </CardContent>
         </Card>

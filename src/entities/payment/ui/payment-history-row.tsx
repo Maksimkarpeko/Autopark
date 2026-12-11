@@ -4,6 +4,7 @@ import { Button } from "@/shared/components";
 
 import type { PaymentTransaction } from "../types/payment-types";
 
+import { paymentText } from "../constants/payment-text";
 import { PaymentStatusPill } from "./payment-status-pill";
 
 type PaymentHistoryRowProps = {
@@ -17,11 +18,15 @@ export const PaymentHistoryRow = ({ transaction }: PaymentHistoryRowProps) => {
     <tr className="border-t align-top">
       <td className="px-4 py-3 whitespace-nowrap">
         <p className="text-xs font-semibold text-slate-900">{transaction.date}</p>
-        <p className="text-xs text-slate-500">{transaction.time ?? "по графику"}</p>
+        <p className="text-xs text-slate-500">
+          {transaction.time ?? paymentText.scheduleFallback}
+        </p>
       </td>
 
       <td className="px-4 py-3">
-        <p className="font-mono text-xs text-slate-700">{transaction.transactionId ?? "—"}</p>
+        <p className="font-mono text-xs text-slate-700">
+          {transaction.transactionId ?? paymentText.emptyValue}
+        </p>
       </td>
 
       <td className="px-4 py-3">
@@ -47,7 +52,7 @@ export const PaymentHistoryRow = ({ transaction }: PaymentHistoryRowProps) => {
       <td className="px-4 py-3">
         <Button type="button" variant="outline" size="xs" className="gap-1.5 text-xs">
           {isPending ? <CreditCard /> : <Download />}
-          {isPending ? "Оплатить этап" : "Чек (PDF)"}
+          {isPending ? paymentText.payStage : paymentText.receiptPdf}
         </Button>
       </td>
     </tr>

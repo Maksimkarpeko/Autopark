@@ -1,9 +1,11 @@
 import { z } from "zod";
 
-export const signInSchema = z.object({
-  email: z.string().trim().min(1, "Введите электронную почту").email("Введите корректный email"),
+import { signInText } from "@/features/auth";
 
-  password: z.string().min(1, "Введите пароль"),
+export const signInSchema = z.object({
+  email: z.string().trim().min(1, signInText.email.required).email(signInText.email.invalid),
+
+  password: z.string().min(1, signInText.password.required),
 
   remember: z.boolean(),
 });

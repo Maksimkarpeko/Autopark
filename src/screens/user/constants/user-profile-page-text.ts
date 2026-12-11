@@ -1,3 +1,10 @@
+import { editUserProfileData } from "@/features/edit-user-profile";
+import {
+  userProfileDetailsData,
+  userProfileDocumentData,
+  userProfileDocumentFooterData,
+} from "@/entities/user";
+
 import type {
   UserProfileDetailsText,
   UserProfileDocumentFooterText,
@@ -51,4 +58,11 @@ export const userProfilePageText = {
     archiveLabel: "Электронный архив",
     archiveNote: "Все согласия на обработку ПДн получены",
   } satisfies UserProfileDocumentFooterText,
+};
+
+export const userProfilePageData = {
+  details: userProfileDetailsData,
+  edit: editUserProfileData,
+  document: userProfileDocumentData,
+  documentFooter: userProfileDocumentFooterData,
 };

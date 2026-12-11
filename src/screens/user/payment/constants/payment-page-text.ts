@@ -7,10 +7,16 @@ export const paymentPageText = {
   contractNote: "Полная стоимость программы",
   paidLabel: "Фактически внесено",
   paidNote: "Оплаченная сумма",
+  stagesPaid: "Внесено",
+  stagesOf: "платежа из",
   debtLabel: "Остаток задолженности",
   debtNote: "К доплате по графику",
+  thirdPaymentDue: "Срок 3-го платежа:",
   detailsTitle: "Условия договора и реквизиты взаиморасчетов",
   detailsSubtitle: "Договор на оказание образовательных услуг",
+  contractNumberPrefix: "№",
+  contractDatePrefix: "от",
+  contractDateSuffix: "г.",
   detailsShow: "Сведения об оплате",
   detailsHide: "Свернуть сведения",
-};
+} as const;

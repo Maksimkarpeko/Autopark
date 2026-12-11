@@ -1,4 +1,4 @@
-import { UserPayment } from "@/screens/payment";
+import { UserPayment } from "@/screens/user";
 
 export default function Page() {
   return <UserPayment />;

@@ -10,7 +10,7 @@ import {
 } from "@/entities/user";
 import { Button, Container } from "@/shared/components";
 
-import { userProfilePageText } from "../constants/user-profile-page-text";
+import { userProfilePageData, userProfilePageText } from "../constants/user-profile-page-text";
 
 export const UserProfile = () => {
   const [isEditing, setIsEditing] = useState(false);
@@ -18,14 +18,21 @@ export const UserProfile = () => {
   return (
     <Container className="max-w-6xl">
       <div className="space-y-5">
-        <UserProfileDetails text={userProfilePageText.details} />
+        <UserProfileDetails data={userProfilePageData.details} text={userProfilePageText.details} />
         <EditUserProfile
+          data={userProfilePageData.edit}
           isEditing={isEditing}
           setIsEditing={setIsEditing}
           text={userProfilePageText.edit}
         />
-        <UserProfileDocument text={userProfilePageText.document} />
-        <UserProfileDocumentFooter text={userProfilePageText.documentFooter} />
+        <UserProfileDocument
+          data={userProfilePageData.document}
+          text={userProfilePageText.document}
+        />
+        <UserProfileDocumentFooter
+          data={userProfilePageData.documentFooter}
+          text={userProfilePageText.documentFooter}
+        />
 
         <div className="flex justify-end pt-2">
           {isEditing ? (

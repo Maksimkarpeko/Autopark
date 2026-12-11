@@ -5,6 +5,8 @@ import { Card, CardContent, CardTitle } from "@/shared/components";
 import type { Program } from "../types/program-type";
 import type { FC } from "react";
 
+import { PROGRAM_TEXT } from "../constants/program-text";
+
 type ProgramCardProps = {
   program: Program;
 };
@@ -35,12 +37,12 @@ export const ProgramCard: FC<ProgramCardProps> = ({ program }) => {
 
         <div className="mt-4 grid grid-cols-2 rounded-md bg-[#f0f1ff] px-3 py-3 text-center">
           <div>
-            <p className="text-[10px] text-slate-500">Теория</p>
+            <p className="text-[10px] text-slate-500">{PROGRAM_TEXT.theory}</p>
             <p className="mt-1 text-xs font-medium">{program.theory}</p>
           </div>
 
           <div>
-            <p className="text-[10px] text-slate-500">Практика</p>
+            <p className="text-[10px] text-slate-500">{PROGRAM_TEXT.practice}</p>
             <p className="mt-1 text-xs font-medium">{program.practice}</p>
           </div>
         </div>

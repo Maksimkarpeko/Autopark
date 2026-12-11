@@ -5,6 +5,8 @@ import { Button } from "@/shared/components";
 import type { NotificationUIProps } from "../types/notification-types";
 import type { FC } from "react";
 
+import { NOTIFICATION_TEXT } from "../constants/notification-text";
+
 export const NotificationFooter: FC<
   Required<Pick<NotificationUIProps, "newNotificationsCount" | "setOpen">>
 > = ({ newNotificationsCount, setOpen }) => {
@@ -16,14 +18,11 @@ export const NotificationFooter: FC<
         className="text-sm font-semibold  transition-colors  disabled:opacity-40"
       >
         <Check className="mr-1 inline size-4" />
-        Прочитать все
+        {NOTIFICATION_TEXT.markAllAsRead}
       </Button>
 
-      <Button
-        onClick={setOpen}
-        className="text-sm text-white font-semibold "
-      >
-        Закрыть
+      <Button onClick={setOpen} className="text-sm text-white font-semibold ">
+        {NOTIFICATION_TEXT.close}
       </Button>
     </div>
   );

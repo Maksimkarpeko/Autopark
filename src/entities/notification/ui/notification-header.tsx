@@ -5,6 +5,8 @@ import { Button } from "@/shared/components";
 import type { NotificationUIProps } from "../types/notification-types";
 import type { FC } from "react";
 
+import { NOTIFICATION_TEXT } from "../constants/notification-text";
+
 export const NotificationHeader: FC<
   Required<
     Pick<NotificationUIProps, "notifications" | "newNotificationsCount" | "setShowNew" | "showNew">
@@ -15,7 +17,7 @@ export const NotificationHeader: FC<
       <div className="flex items-center gap-2">
         <Bell className="size-5 text-emerald-800" />
 
-        <h3 className="text-lg font-semibold">Уведомления</h3>
+        <h3 className="text-lg font-semibold">{NOTIFICATION_TEXT.title}</h3>
       </div>
 
       <div className="flex rounded-md bg-slate-100 p-1">
@@ -25,7 +27,7 @@ export const NotificationHeader: FC<
             !showNew ? "bg-white text-emerald-800 shadow-sm" : "text-white"
           }`}
         >
-          Новые ({newNotificationsCount})
+          {NOTIFICATION_TEXT.newTab} ({newNotificationsCount})
         </Button>
 
         <Button
@@ -34,7 +36,7 @@ export const NotificationHeader: FC<
             showNew ? "bg-white text-emerald-800 shadow-sm" : "text-white"
           }`}
         >
-          Все ({notifications.length})
+          {NOTIFICATION_TEXT.allTab} ({notifications.length})
         </Button>
       </div>
     </div>

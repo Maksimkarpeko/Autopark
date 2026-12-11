@@ -3,13 +3,11 @@ import {
   Clock,
   FileCheck,
   MapPin,
-  MonitorPlay,
-  Printer,
   ShieldCheck,
   UserCheck,
 } from "lucide-react";
 
-import { Badge, Button, Card, CardContent } from "@/shared/components";
+import { Badge, Card, CardContent } from "@/shared/components";
 
 import type { ExamDetailId, UpcomingExam } from "../types/exam-types";
 import type { LucideIcon } from "lucide-react";
@@ -76,7 +74,7 @@ export const UpcomingExamCard = ({ exam }: UpcomingExamCardProps) => {
             {exam.requirement}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          {/* <div className="flex flex-wrap items-center gap-2">
             <Button variant="outline" size="sm">
               <Printer />
               {exam.printAction}
@@ -88,7 +86,7 @@ export const UpcomingExamCard = ({ exam }: UpcomingExamCardProps) => {
               <MonitorPlay />
               {exam.testAction}
             </Button>
-          </div>
+          </div> */}
         </div>
       </CardContent>
     </Card>

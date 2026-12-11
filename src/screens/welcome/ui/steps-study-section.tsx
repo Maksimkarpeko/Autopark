@@ -3,19 +3,18 @@ import { CheckCircle2, ShieldCheck } from "lucide-react";
 import { Card, CardContent } from "@/shared/components";
 
 import { stages } from "../constants/data";
+import { welcomePageText } from "../constants/welcome-page-text";
 
 export const StepsStudySection = () => {
   return (
     <section>
       <p className="text-[10px] font-semibold uppercase tracking-widest text-emerald-800">
-        Порядок обучения
+        {welcomePageText.steps.eyebrow}
       </p>
 
-      <h2 className="mt-1 text-xl font-semibold tracking-tight">Этапы поступления в автошколу</h2>
+      <h2 className="mt-1 text-xl font-semibold tracking-tight">{welcomePageText.steps.title}</h2>
 
-      <p className="mt-2 text-sm text-slate-600">
-        Основные шаги от подачи заявки до подготовки к экзаменам в ГАИ Республики Беларусь.
-      </p>
+      <p className="mt-2 text-sm text-slate-600">{welcomePageText.steps.description}</p>
 
       <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         {stages.map((stage) => {
@@ -50,12 +49,10 @@ export const StepsStudySection = () => {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold">Требования к кандидатам в водители</h3>
+            <h3 className="text-sm font-semibold">{welcomePageText.steps.requirementsTitle}</h3>
 
             <p className="mt-1 text-xs leading-5 text-slate-600">
-              Возрастные требования, медицинские ограничения и условия допуска к экзаменам
-              определяются законодательством Республики Беларусь и зависят от категории
-              транспортного средства.
+              {welcomePageText.steps.requirementsDescription}
             </p>
           </div>
         </div>

@@ -2,17 +2,15 @@ import { Car, FolderArchive } from "lucide-react";
 
 import { Card, CardContent } from "@/shared/components";
 
-export type UserProfileDocumentFooterText = {
-  areaLabel: string;
-  archiveLabel: string;
-  archiveNote: string;
-};
+import type { UserProfileDocumentFooterData } from "../constants/user-profile-data";
+import type { UserProfileDocumentFooterText } from "../constants/user-profile-text";
 
 type UserProfileDocumentFooterProps = {
   text: UserProfileDocumentFooterText;
+  data: UserProfileDocumentFooterData;
 };
 
-export const UserProfileDocumentFooter = ({ text }: UserProfileDocumentFooterProps) => {
+export const UserProfileDocumentFooter = ({ data, text }: UserProfileDocumentFooterProps) => {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
       <Card className="border-slate-200 h-full">
@@ -22,8 +20,8 @@ export const UserProfileDocumentFooter = ({ text }: UserProfileDocumentFooterPro
           </div>
           <div>
             <div className="text-xs uppercase font-semibold text-slate-400">{text.areaLabel}</div>
-            <div className="font-bold text-sm text-slate-900">Автодром «Северный»</div>
-            <div className="text-xs text-slate-500">г. Гомель, ул. Речицкий просп. 11</div>
+            <div className="font-bold text-sm text-slate-900">{data.areaName}</div>
+            <div className="text-xs text-slate-500">{data.areaAddress}</div>
           </div>
         </CardContent>
       </Card>
@@ -37,7 +35,7 @@ export const UserProfileDocumentFooter = ({ text }: UserProfileDocumentFooterPro
             <div className="text-xs uppercase font-semibold text-slate-400">
               {text.archiveLabel}
             </div>
-            <div className="font-bold text-sm text-slate-900">Пакет документов № 842</div>
+            <div className="font-bold text-sm text-slate-900">{data.archiveName}</div>
             <div className="text-xs text-slate-500">{text.archiveNote}</div>
           </div>
         </CardContent>
