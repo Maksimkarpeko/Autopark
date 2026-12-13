@@ -2,23 +2,11 @@ import { Info, Pencil, Save, UserRound } from "lucide-react";
 
 import { Button, Card, CardContent, CardHeader, CardTitle, Input } from "@/shared/components";
 
-import type { PersonalData } from "../constants/teacher-profile-data";
+import type { PersonalData, TeacherPersonalDataTypeText } from "../types/teacher-profile-types";
 
 type PersonalDataCardProps = {
   data: PersonalData;
-  text: {
-    title: string;
-    edit: string;
-    save: string;
-    fields: {
-      fullName: string;
-      position: string;
-      department: string;
-      workPhone: string;
-      corporateEmail: string;
-    };
-    note: string;
-  };
+  text: TeacherPersonalDataTypeText;
   isEditing: boolean;
   onToggleEdit: () => void;
 };

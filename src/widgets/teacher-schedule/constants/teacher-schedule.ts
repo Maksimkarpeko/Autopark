@@ -5,8 +5,3 @@ export const lessonPeriodFilters = [
   { id: "next", label: teacherScheduleText.nextWeek },
 ];
 
-export const lessonTypeFilters = [
-  { id: "all", label: teacherScheduleText.allLessonTypes },
-  { id: "theory", label: teacherScheduleText.lessonTypes.theory },
-  { id: "practice", label: teacherScheduleText.lessonTypes.practice },
-];

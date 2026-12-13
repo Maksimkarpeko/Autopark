@@ -32,7 +32,7 @@ export const LessonDetailPanel = ({
   onTransfer,
 }: LessonDetailProps) => {
   return (
-    <aside className="w-full max-w-[420px] space-y-5">
+    <aside className="w-full max-w-105 space-y-5">
       <Card className="border-emerald-700">
         <CardContent className="flex items-start justify-between gap-3 p-4">
           <div>

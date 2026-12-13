@@ -1,6 +1,6 @@
 import z from "zod";
 
-import { editUserProfileValidationMessages } from "../constants/edit-user-profile-text";
+import { editUserProfileValidationMessages } from "@/features/edit-user-profile";
 
 export const userProfileSchema = z.object({
   fullName: z.string().min(2, editUserProfileValidationMessages.fullName),

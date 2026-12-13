@@ -3,6 +3,7 @@ import { ShieldCheck } from "lucide-react";
 import { AuthActions } from "@/shared/components";
 
 import { welcomePageText } from "../constants/welcome-page-text";
+
 import { SchoolInfoSection } from "./school-info-section";
 
 export const HeroSection = () => {

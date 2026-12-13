@@ -1,22 +1,4 @@
-export type PersonalData = {
-  fullName: string;
-  position: string;
-  department: string;
-  workPhone: string;
-  corporateEmail: string;
-};
-
-export type QualificationData = {
-  status: string;
-  document: string;
-  validUntil: string;
-  signature: string;
-};
-
-export type TeacherProfileData = {
-  personal: PersonalData;
-  qualification: QualificationData;
-};
+import type { TeacherProfileData } from "../types/teacher-profile-types";
 
 export const teacherProfileData: TeacherProfileData = {
   personal: {

@@ -9,6 +9,8 @@ export const RoleAccess: Record<string, readonly UserRole[]> = {
   "/user-schedule": [ROLES.USER],
   "/teacher-schedule": [ROLES.TEACHER],
   "/teacher-profile": [ROLES.TEACHER],
+  "/teacher-results": [ROLES.TEACHER],
+  "/teacher-exams": [ROLES.TEACHER],
 };
 
 export const RoleHome: Record<UserRole, string> = {

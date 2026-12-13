@@ -10,3 +10,4 @@ export * from "./ui/progress";
 export * from "./ui/title-page";
 export * from "./ui/tabs";
 export * from "./ui/tabs-filters";
+export * from "./ui/dropdown-menu";

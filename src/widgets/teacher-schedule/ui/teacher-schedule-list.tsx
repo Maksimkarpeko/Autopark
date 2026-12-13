@@ -2,7 +2,11 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import { Badge, Button, Container, TitlePage } from "@/shared/components";
 
+import type { TeacherGroupOption } from "./teacher-card-with-filters";
+import type { FC } from "react";
+
 import { teacherScheduleText } from "../constants/teacher-schedule-text";
+
 import { CardWithFilters } from "./teacher-card-with-filters";
 import { TeacherLessonCard } from "./teacher-lesson-card";
 
@@ -25,25 +29,37 @@ type TeacherScheduleListProps = {
   lessons: TeacherLessonCardProps[];
   activeTab: string;
   setActiveTab: (value: string) => void;
-  activeFilter: string;
-  setActiveFilter: (value: string) => void;
+  activeGroup: string;
+  setActiveGroup: (value: string) => void;
   onSelectLesson: (lesson: TeacherLessonCardProps) => void;
   selectedLessonId?: string | null;
 };
 
-export const TeacherScheduleList = ({
+export const TeacherScheduleList: FC<TeacherScheduleListProps> = ({
   lessons,
   activeTab,
   setActiveTab,
-  activeFilter,
-  setActiveFilter,
+  activeGroup,
+  setActiveGroup,
   onSelectLesson,
   selectedLessonId: _selectedLessonId,
-}: TeacherScheduleListProps) => {
+}) => {
+  const groups: TeacherGroupOption[] = [];
+
+  for (const lesson of lessons) {
+    const label = lesson.group.split(" • ")[0];
+
+    if (!groups.some((group) => group.id === label)) {
+      groups.push({ id: label, label });
+    }
+  }
+
   const filteredLessons = lessons.filter((lesson) => {
-    const matchesType = activeFilter === "all" || lesson.group.includes(activeFilter);
     const matchesTab = activeTab === "current";
-    return matchesType && matchesTab;
+    const groupLabel = lesson.group.split(" • ")[0];
+    const matchesGroup = activeGroup === "all" || groupLabel === activeGroup;
+
+    return matchesTab && matchesGroup;
   });
 
   return (
@@ -90,8 +106,9 @@ export const TeacherScheduleList = ({
         <CardWithFilters
           activeTab={activeTab}
           setActiveTab={setActiveTab}
-          activeFilter={activeFilter}
-          setActiveFilter={setActiveFilter}
+          groups={groups}
+          activeGroup={activeGroup}
+          setActiveGroup={setActiveGroup}
         />
 
         <div className="space-y-3">
@@ -99,7 +116,7 @@ export const TeacherScheduleList = ({
             <TeacherLessonCard
               key={`${lesson.date}-${lesson.time}`}
               {...lesson}
-              isFocused={lesson.group.includes(activeFilter) || lesson.group.includes("24-В")}
+              isFocused={lesson.isFocused}
               onClick={() => onSelectLesson(lesson)}
             />
           ))}

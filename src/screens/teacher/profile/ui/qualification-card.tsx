@@ -2,18 +2,14 @@ import { CheckCircle2, ShieldCheck } from "lucide-react";
 
 import { Badge, Card, CardContent, CardHeader, CardTitle } from "@/shared/components";
 
-import type { QualificationData } from "../constants/teacher-profile-data";
+import type {
+  QualificationData,
+  TeacherQualificationTypeText,
+} from "../types/teacher-profile-types";
 
 type QualificationCardProps = {
   data: QualificationData;
-  text: {
-    title: string;
-    statusLabel: string;
-    documentLabel: string;
-    validUntilLabel: string;
-    signatureLabel: string;
-    note: string;
-  };
+  text: TeacherQualificationTypeText;
 };
 
 export const QualificationCard = ({ data, text }: QualificationCardProps) => {

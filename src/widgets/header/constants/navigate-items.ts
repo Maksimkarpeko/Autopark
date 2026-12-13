@@ -1,4 +1,4 @@
-import { CalendarDays, ClipboardList, CreditCard, User } from "lucide-react";
+import { CalendarDays, CircleCheck, ClipboardList, CreditCard, User } from "lucide-react";
 
 export const navigationItems = {
   User: [
@@ -41,9 +41,9 @@ export const navigationItems = {
       icon: ClipboardList,
     },
     {
-      title: "Регультаты",
+      title: "Результаты",
       href: "/teacher-results",
-      icon: ClipboardList,
+      icon: CircleCheck,
     },
   ],
   Mechanic: [],

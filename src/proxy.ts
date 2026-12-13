@@ -45,5 +45,7 @@ export const config = {
     "/user-schedule/:path*",
     "/teacher-schedule/:path*",
     "/teacher-profile/:path*",
+    "/teacher-results/:path*",
+    "/teacher-exams/:path*",
   ],
 };

@@ -9,6 +9,8 @@ export const teacherScheduleText = {
   workedHours: "Отработано: 1.5 / 6",
   workedHoursLabel: "Журнал заполнен",
   groupLabel: "Группа 24-В (Кат. В)",
+  groupFilterLabel: "Группа",
+  allGroups: "Все группы",
   allLessonTypes: "Все типы",
   lessonTypes: {
     theory: "Теория",

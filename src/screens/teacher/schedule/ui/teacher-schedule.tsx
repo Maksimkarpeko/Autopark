@@ -3,19 +3,7 @@ import { useState } from "react";
 
 import { TeacherScheduleList, LessonDetailPanel } from "@/widgets/teacher-schedule";
 
-type TeacherScheduleLesson = {
-  date: string;
-  weekday: string;
-  group: string;
-  time: string;
-  duration: string;
-  theme: string;
-  auditorium: string;
-  attendance: string;
-  status: "conducted" | "planned" | "today";
-  isFocused?: boolean;
-  id: string;
-};
+import type { TeacherScheduleLesson } from "../types/teacher-schedule-types";
 
 const lessons: TeacherScheduleLesson[] = [
   {
@@ -41,7 +29,6 @@ const lessons: TeacherScheduleLesson[] = [
     auditorium: "Аудитория 204 «Главный корпус»",
     attendance: "25 курсантов",
     status: "today",
-    isFocused: true,
   },
   {
     id: "3",
@@ -71,7 +58,7 @@ const lessons: TeacherScheduleLesson[] = [
 
 export const TeacherSchedule = () => {
   const [activeTab, setActiveTab] = useState<string>("current");
-  const [activeFilter, setActiveFilter] = useState<string>("all");
+  const [activeGroup, setActiveGroup] = useState<string>("all");
   const [selectedLesson, setSelectedLesson] = useState<TeacherScheduleLesson | null>(lessons[1]);
 
   return (
@@ -81,8 +68,8 @@ export const TeacherSchedule = () => {
           lessons={lessons}
           activeTab={activeTab}
           setActiveTab={setActiveTab}
-          activeFilter={activeFilter}
-          setActiveFilter={setActiveFilter}
+          activeGroup={activeGroup}
+          setActiveGroup={setActiveGroup}
           onSelectLesson={(lesson) => setSelectedLesson(lesson)}
           selectedLessonId={selectedLesson?.id ?? null}
         />
