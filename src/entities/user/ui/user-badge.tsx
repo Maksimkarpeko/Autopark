@@ -17,9 +17,15 @@ type UserBadgeProps = {
   name: string;
   role: string;
   avatarUrl?: string;
+  profileHref?: string;
 };
 
-export const UserBadge = ({ name, role, avatarUrl }: UserBadgeProps) => {
+export const UserBadge = ({
+  name,
+  role,
+  avatarUrl,
+  profileHref = "/user-profile",
+}: UserBadgeProps) => {
   const navigate = useRouter();
 
   const HandelLogOut = async () => {
@@ -48,10 +54,7 @@ export const UserBadge = ({ name, role, avatarUrl }: UserBadgeProps) => {
           </Avatar>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-44">
-          <DropdownMenuItem
-            onClick={() => navigate.push("/user-profile")}
-            className={"cursor-pointer"}
-          >
+          <DropdownMenuItem onClick={() => navigate.push(profileHref)} className={"cursor-pointer"}>
             <div className={"flex gap-1.5"}>
               <div>
                 <UserRound className="mr-2 size-4" />

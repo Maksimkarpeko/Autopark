@@ -1,4 +1,4 @@
-import { CalendarDays, CircleCheck, ClipboardList, CreditCard, User } from "lucide-react";
+import { CalendarDays, CircleCheck, ClipboardList, CreditCard, Fuel, User } from "lucide-react";
 
 export const navigationItems = {
   User: [
@@ -23,7 +23,28 @@ export const navigationItems = {
       icon: CreditCard,
     },
   ],
-  Instructor: [],
+  Instructor: [
+    {
+      title: "Профиль",
+      href: "/instructor-profile",
+      icon: User,
+    },
+    {
+      title: "Расписание",
+      href: "/instructor-schedule",
+      icon: CalendarDays,
+    },
+    {
+      title: "Результаты",
+      href: "/instructor-results",
+      icon: CircleCheck,
+    },
+    {
+      title: "Расходники",
+      href: "/instructor-consumables",
+      icon: Fuel,
+    },
+  ],
   Teacher: [
     {
       title: "Профиль",

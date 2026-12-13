@@ -3,13 +3,27 @@ import { UserBadge } from "@/entities/user";
 
 import { headerText } from "../constants/header-text";
 
-export const UserPanel = () => {
-  const { name, role, avatarUrl } = headerText.user;
+type UserPanelProps = {
+  role?: string | null;
+};
+
+export const UserPanel = ({ role }: UserPanelProps) => {
+  const user =
+    role === "Instructor"
+      ? headerText.instructor
+      : role === "Teacher"
+        ? headerText.teacher
+        : headerText.user;
 
   return (
     <div className="flex gap-6">
       <NotificationBell />
-      <UserBadge name={name} role={role} avatarUrl={avatarUrl} />
+      <UserBadge
+        name={user.name}
+        role={user.role}
+        avatarUrl={user.avatarUrl || undefined}
+        profileHref={user.profileHref}
+      />
     </div>
   );
 };

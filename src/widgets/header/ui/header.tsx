@@ -15,7 +15,9 @@ export const Header = async () => {
 
       <div className="flex-1 px-6 text-sm text-slate-500"></div>
 
-      <div className="flex items-center gap-4">{token ? <UserPanel /> : <AuthActions />}</div>
+      <div className="flex items-center gap-4">
+        {token ? <UserPanel role={token} /> : <AuthActions />}
+      </div>
     </header>
   );
 };

@@ -3,5 +3,18 @@ export const headerText = {
     name: "Смирнов А. В.",
     role: "Учащийся",
     avatarUrl: "/images/avatar.jpg",
+    profileHref: "/user-profile",
+  },
+  instructor: {
+    name: "Ковалёв С. Н.",
+    role: "Старший инструктор (МКПП)",
+    avatarUrl: "",
+    profileHref: "/instructor-profile",
+  },
+  teacher: {
+    name: "Смирнова Е. В.",
+    role: "Преподаватель высшей категории",
+    avatarUrl: "",
+    profileHref: "/teacher-profile",
   },
 } as const;
