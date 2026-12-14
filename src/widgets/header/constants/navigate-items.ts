@@ -1,4 +1,13 @@
-import { CalendarDays, CircleCheck, ClipboardList, CreditCard, Fuel, User } from "lucide-react";
+import {
+  CalendarDays,
+  Car,
+  CircleCheck,
+  ClipboardList,
+  CreditCard,
+  Fuel,
+  User,
+  Wrench,
+} from "lucide-react";
 
 export const navigationItems = {
   User: [
@@ -67,5 +76,26 @@ export const navigationItems = {
       icon: CircleCheck,
     },
   ],
-  Mechanic: [],
+  Mechanic: [
+    {
+      title: "Профиль",
+      href: "/mechanic-profile",
+      icon: User,
+    },
+    {
+      title: "Автопарк",
+      href: "/mechanic-autopark",
+      icon: Car,
+    },
+    {
+      title: "ТО и ремонт",
+      href: "/mechanic-repairs",
+      icon: Wrench,
+    },
+    {
+      title: "Расходники и ГСМ",
+      href: "/mechanic-consumables",
+      icon: Fuel,
+    },
+  ],
 };

@@ -1,6 +1,14 @@
 import { Car, ClipboardList } from "lucide-react";
 
-import { Badge, Button, Card, CardContent, CardHeader, CardTitle } from "@/shared/components";
+import {
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  TableHeadCell,
+} from "@/shared/components";
 
 import type { DrivingResult, DrivingResultStatus } from "../types/instructor-results-types";
 
@@ -40,27 +48,13 @@ export const DrivingResultsTable = ({ results }: DrivingResultsTableProps) => {
           <table className="w-full min-w-300 border-collapse text-left">
             <thead>
               <tr className="bg-slate-50">
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.columns.date}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.columns.student}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.columns.topic}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.columns.result}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.columns.time}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.columns.comment}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.columns.actions}
-                </th>
+                <TableHeadCell>{text.columns.date}</TableHeadCell>
+                <TableHeadCell>{text.columns.student}</TableHeadCell>
+                <TableHeadCell>{text.columns.topic}</TableHeadCell>
+                <TableHeadCell>{text.columns.result}</TableHeadCell>
+                <TableHeadCell>{text.columns.time}</TableHeadCell>
+                <TableHeadCell>{text.columns.comment}</TableHeadCell>
+                <TableHeadCell>{text.columns.actions}</TableHeadCell>
               </tr>
             </thead>
             <tbody>

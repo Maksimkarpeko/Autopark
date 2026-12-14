@@ -1,7 +1,14 @@
 import { ClipboardCheck, Lock } from "lucide-react";
 
 import { ExamResultRow } from "@/entities/exam";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/shared/components";
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  TableHeadCell,
+} from "@/shared/components";
 
 import type { ExamResult, ExamResultsSummary } from "@/entities/exam";
 import type { PropsWithChildren } from "react";
@@ -58,21 +65,11 @@ export const ExamResultsTable = ({
           <table className="w-full min-w-175 border-collapse text-left">
             <thead>
               <tr className="bg-slate-50">
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {columnLabels.date}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {columnLabels.type}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {columnLabels.title}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {columnLabels.result}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {columnLabels.comment}
-                </th>
+                <TableHeadCell>{columnLabels.date}</TableHeadCell>
+                <TableHeadCell>{columnLabels.type}</TableHeadCell>
+                <TableHeadCell>{columnLabels.title}</TableHeadCell>
+                <TableHeadCell>{columnLabels.result}</TableHeadCell>
+                <TableHeadCell>{columnLabels.comment}</TableHeadCell>
               </tr>
             </thead>
             <tbody>

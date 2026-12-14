@@ -1,6 +1,15 @@
 import { Info, Pencil, Save, UserRound } from "lucide-react";
 
-import { Button, Card, CardContent, CardHeader, CardTitle, Input } from "@/shared/components";
+import {
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  InfoNote,
+  InfoRow,
+  Input,
+} from "@/shared/components";
 
 import type { PersonalData, TeacherPersonalDataTypeText } from "../types/teacher-profile-types";
 
@@ -24,6 +33,7 @@ export const PersonalDataCard = ({
     { name: "workPhone", label: text.fields.workPhone, value: data.workPhone },
     { name: "corporateEmail", label: text.fields.corporateEmail, value: data.corporateEmail },
   ] as const;
+
   return (
     <Card className="border-slate-200">
       <CardHeader className="flex flex-row items-center justify-between border-b border-slate-100 pb-3">
@@ -40,24 +50,19 @@ export const PersonalDataCard = ({
 
       <CardContent className="space-y-0 px-4 py-2">
         {fields.map((field) => (
-          <div
+          <InfoRow
             key={field.name}
-            className="flex flex-wrap items-center gap-x-6 gap-y-1 border-b border-slate-100 py-3 last:border-b-0"
-          >
-            <span className="w-60 shrink-0 text-xs text-slate-500">{field.label}</span>
-
-            {isEditing ? (
-              <Input defaultValue={field.value} className="max-w-xl" />
-            ) : (
-              <span className="text-sm text-slate-900">{field.value}</span>
-            )}
-          </div>
+            label={field.label}
+            value={
+              isEditing ? <Input defaultValue={field.value} className="max-w-xl" /> : field.value
+            }
+            className="[&>span:first-child]:w-60"
+          />
         ))}
 
-        <div className="mt-2 flex items-start gap-2 rounded-lg border border-slate-200 bg-[#f4f4fc] px-4 py-3 text-xs leading-5 text-slate-600">
-          <Info className="mt-0.5 size-4 shrink-0 text-emerald-700" />
-          <span>{text.note}</span>
-        </div>
+        <InfoNote icon={Info} tone="success" className="mt-2">
+          {text.note}
+        </InfoNote>
       </CardContent>
     </Card>
   );

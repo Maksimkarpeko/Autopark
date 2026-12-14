@@ -1,13 +1,6 @@
-import { Calendar, ChevronDown, Plus, Search } from "lucide-react";
+import { Plus } from "lucide-react";
 
-import {
-  Button,
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-  Input,
-} from "@/shared/components";
+import { Button, DateField, FilterSelect, SearchField } from "@/shared/components";
 
 import { instructorResultsPageText } from "../constants/instructor-results-page-text";
 
@@ -32,57 +25,23 @@ export const InstructorResultsFilters = ({
 
   return (
     <div className="grid gap-3 md:grid-cols-5">
-      <div className="relative md:col-span-2">
-        <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-        <Input
-          value={search}
-          onChange={(event) => onSearchChange(event.target.value)}
-          placeholder={text.searchPlaceholder}
-          className="pl-9"
-        />
-      </div>
-
-      <DropdownMenu>
-        <DropdownMenuTrigger
-          render={
-            <Button type="button" variant="outline" size="sm" className="justify-between gap-2" />
-          }
-        >
-          {group}
-          <ChevronDown size={14} />
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="start" className="w-56">
-          {[text.allGroups, "Группа 24-В", "Группа 24-С", "Группа 24-А"].map((item) => (
-            <DropdownMenuItem key={item} onClick={() => onGroupChange(item)}>
-              {item}
-            </DropdownMenuItem>
-          ))}
-        </DropdownMenuContent>
-      </DropdownMenu>
-
-      <div className="relative">
-        <Calendar size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-        <Input readOnly value={text.date} className="pl-9" />
-      </div>
-
-      <DropdownMenu>
-        <DropdownMenuTrigger
-          render={
-            <Button type="button" variant="outline" size="sm" className="justify-between gap-2" />
-          }
-        >
-          {result}
-          <ChevronDown size={14} />
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="start" className="w-56">
-          {[text.allResults, "ЗАЧЁТ", "ТРЕБУЕТСЯ ДОРАБОТКА", "РЕЗУЛЬТАТ НЕ ВНЕСЁН"].map((item) => (
-            <DropdownMenuItem key={item} onClick={() => onResultChange(item)}>
-              {item}
-            </DropdownMenuItem>
-          ))}
-        </DropdownMenuContent>
-      </DropdownMenu>
-
+      <SearchField
+        value={search}
+        onChange={onSearchChange}
+        placeholder={text.searchPlaceholder}
+        className="md:col-span-2"
+      />
+      <FilterSelect
+        value={group}
+        options={[text.allGroups, "Группа 24-В", "Группа 24-С", "Группа 24-А"]}
+        onChange={onGroupChange}
+      />
+      <DateField value={text.date} />
+      <FilterSelect
+        value={result}
+        options={[text.allResults, "ЗАЧЁТ", "ТРЕБУЕТСЯ ДОРАБОТКА", "РЕЗУЛЬТАТ НЕ ВНЕСЁН"]}
+        onChange={onResultChange}
+      />
       <Button
         type="button"
         className="gap-2 bg-emerald-800 text-white hover:bg-emerald-900 md:col-start-5"

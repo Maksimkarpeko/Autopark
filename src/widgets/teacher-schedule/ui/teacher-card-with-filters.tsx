@@ -1,15 +1,4 @@
-import { ChevronDown } from "lucide-react";
-
-import {
-  Button,
-  Card,
-  CardContent,
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-  TabsFilters,
-} from "@/shared/components";
+import { Card, CardContent, FilterSelect, TabsFilters } from "@/shared/components";
 
 import { lessonPeriodFilters } from "../constants/teacher-schedule";
 import { teacherScheduleText } from "../constants/teacher-schedule-text";
@@ -28,14 +17,27 @@ type CardWithFiltersProps = {
 };
 
 export function CardWithFilters({
-  activeTab,
-  setActiveTab,
-  groups,
   activeGroup,
+  activeTab,
+  groups,
   setActiveGroup,
+  setActiveTab,
 }: CardWithFiltersProps) {
   const activeGroupLabel =
     groups.find((group) => group.id === activeGroup)?.label ?? teacherScheduleText.allGroups;
+  const options = [teacherScheduleText.allGroups, ...groups.map((group) => group.label)];
+
+  const handleGroupChange = (label: string) => {
+    if (label === teacherScheduleText.allGroups) {
+      setActiveGroup("all");
+      return;
+    }
+
+    const group = groups.find((item) => item.label === label);
+    if (group) {
+      setActiveGroup(group.id);
+    }
+  };
 
   return (
     <Card className="border-slate-200">
@@ -52,26 +54,13 @@ export function CardWithFilters({
             {teacherScheduleText.groupFilterLabel}
           </span>
 
-          <DropdownMenu>
-            <DropdownMenuTrigger
-              render={<Button type="button" variant="outline" size="sm" className="gap-2" />}
-            >
-              {activeGroupLabel}
-              <ChevronDown size={14} />
-            </DropdownMenuTrigger>
-
-            <DropdownMenuContent align="end" className="w-64">
-              <DropdownMenuItem onClick={() => setActiveGroup("all")}>
-                {teacherScheduleText.allGroups}
-              </DropdownMenuItem>
-
-              {groups.map((group) => (
-                <DropdownMenuItem key={group.id} onClick={() => setActiveGroup(group.id)}>
-                  {group.label}
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <FilterSelect
+            value={activeGroupLabel}
+            options={options}
+            onChange={handleGroupChange}
+            align="end"
+            className="w-64"
+          />
         </div>
       </CardContent>
     </Card>

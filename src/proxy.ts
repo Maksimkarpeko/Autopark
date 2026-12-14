@@ -51,5 +51,9 @@ export const config = {
     "/instructor-schedule/:path*",
     "/instructor-results/:path*",
     "/instructor-consumables/:path*",
+    "/mechanic-profile/:path*",
+    "/mechanic-autopark/:path*",
+    "/mechanic-repairs/:path*",
+    "/mechanic-consumables/:path*",
   ],
 };

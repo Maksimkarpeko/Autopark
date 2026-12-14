@@ -1,7 +1,14 @@
 import { History } from "lucide-react";
 
 import { PaymentHistoryRow } from "@/entities/payment";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/shared/components";
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  TableHeadCell,
+} from "@/shared/components";
 
 import type { PaymentSummary, PaymentTransaction } from "@/entities/payment";
 
@@ -31,27 +38,13 @@ export const PaymentHistoryTable = ({ summary, transactions }: PaymentHistoryTab
           <table className="w-full min-w-225 border-collapse text-left">
             <thead>
               <tr className="bg-slate-50">
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {paymentTableText.columns.dateTime}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {paymentTableText.columns.transaction}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {paymentTableText.columns.purpose}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {paymentTableText.columns.method}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {paymentTableText.columns.amount}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {paymentTableText.columns.status}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {paymentTableText.columns.document}
-                </th>
+                <TableHeadCell>{paymentTableText.columns.dateTime}</TableHeadCell>
+                <TableHeadCell>{paymentTableText.columns.transaction}</TableHeadCell>
+                <TableHeadCell>{paymentTableText.columns.purpose}</TableHeadCell>
+                <TableHeadCell>{paymentTableText.columns.method}</TableHeadCell>
+                <TableHeadCell>{paymentTableText.columns.amount}</TableHeadCell>
+                <TableHeadCell>{paymentTableText.columns.status}</TableHeadCell>
+                <TableHeadCell>{paymentTableText.columns.document}</TableHeadCell>
               </tr>
             </thead>
             <tbody>
@@ -68,7 +61,7 @@ export const PaymentHistoryTable = ({ summary, transactions }: PaymentHistoryTab
           {paymentTableText.totalPaid}{" "}
           <b className="font-semibold text-emerald-700">{summary.paidAmount}</b>
         </span>
-        <span className="text-slate-300">•</span>
+        <span className="text-slate-300">вЂў</span>
         <span>
           {paymentTableText.totalDue}{" "}
           <b className="font-semibold text-slate-900">{summary.totalPrice}</b>

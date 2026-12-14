@@ -7,13 +7,15 @@ type UserPanelProps = {
   role?: string | null;
 };
 
+const panelByRole: Record<string, (typeof headerText)[keyof typeof headerText]> = {
+  Instructor: headerText.instructor,
+  Teacher: headerText.teacher,
+  Mechanic: headerText.mechanic,
+  User: headerText.user,
+};
+
 export const UserPanel = ({ role }: UserPanelProps) => {
-  const user =
-    role === "Instructor"
-      ? headerText.instructor
-      : role === "Teacher"
-        ? headerText.teacher
-        : headerText.user;
+  const user = role ? (panelByRole[role] ?? headerText.user) : headerText.user;
 
   return (
     <div className="flex gap-6">

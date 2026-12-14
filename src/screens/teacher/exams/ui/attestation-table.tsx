@@ -1,4 +1,4 @@
-import { ChevronDown, Printer, PenLine, Search, SlidersHorizontal } from "lucide-react";
+import { Printer, PenLine, SlidersHorizontal } from "lucide-react";
 
 import {
   Badge,
@@ -8,11 +8,9 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-  Input,
+  FilterSelect,
+  SearchField,
+  TableHeadCell,
 } from "@/shared/components";
 
 import type { ExamStudent } from "../types/teacher-exams-types";
@@ -58,33 +56,20 @@ export const AttestationTable = ({
         </CardTitle>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="relative">
-            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-            <Input
-              value={search}
-              onChange={(event) => onSearchChange(event.target.value)}
-              placeholder={text.searchPlaceholder}
-              className="w-64 pl-9"
-            />
-          </div>
+          <SearchField
+            value={search}
+            onChange={onSearchChange}
+            placeholder={text.searchPlaceholder}
+            className="w-64"
+          />
 
-          <DropdownMenu>
-            <DropdownMenuTrigger
-              render={<Button type="button" size="sm" variant="outline" className="gap-2" />}
-            >
-              <SlidersHorizontal size={14} />
-              {filter}
-              <ChevronDown size={14} />
-            </DropdownMenuTrigger>
-
-            <DropdownMenuContent align="end" className="w-48">
-              {filterOptions.map((option) => (
-                <DropdownMenuItem key={option} onClick={() => onFilterChange(option)}>
-                  {option}
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <FilterSelect
+            value={filter}
+            options={filterOptions}
+            onChange={onFilterChange}
+            icon={SlidersHorizontal}
+            align="end"
+          />
         </div>
       </CardHeader>
 
@@ -93,27 +78,13 @@ export const AttestationTable = ({
           <table className="w-full min-w-325 border-collapse text-left">
             <thead>
               <tr className="bg-slate-50">
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.table.columns.index}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.table.columns.student}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.table.columns.ticket}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.table.columns.errors}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.table.columns.result}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.table.columns.comment}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.table.columns.gai}
-                </th>
+                <TableHeadCell>{text.table.columns.index}</TableHeadCell>
+                <TableHeadCell>{text.table.columns.student}</TableHeadCell>
+                <TableHeadCell>{text.table.columns.ticket}</TableHeadCell>
+                <TableHeadCell>{text.table.columns.errors}</TableHeadCell>
+                <TableHeadCell>{text.table.columns.result}</TableHeadCell>
+                <TableHeadCell>{text.table.columns.comment}</TableHeadCell>
+                <TableHeadCell>{text.table.columns.gai}</TableHeadCell>
               </tr>
             </thead>
             <tbody>

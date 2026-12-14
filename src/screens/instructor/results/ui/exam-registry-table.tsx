@@ -1,4 +1,12 @@
-import { Badge, Button, Card, CardContent, CardHeader, CardTitle } from "@/shared/components";
+import {
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  TableHeadCell,
+} from "@/shared/components";
 
 import type { ExamRegistryRow, ExamResultStatus } from "../types/instructor-results-types";
 
@@ -39,27 +47,13 @@ export const ExamRegistryTable = ({ rows }: ExamRegistryTableProps) => {
           <table className="w-full min-w-300 border-collapse text-left">
             <thead>
               <tr className="bg-slate-50">
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.columns.date}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.columns.student}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.columns.stage}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.columns.result}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.columns.penalty}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.columns.attempt}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.columns.comment}
-                </th>
+                <TableHeadCell>{text.columns.date}</TableHeadCell>
+                <TableHeadCell>{text.columns.student}</TableHeadCell>
+                <TableHeadCell>{text.columns.stage}</TableHeadCell>
+                <TableHeadCell>{text.columns.result}</TableHeadCell>
+                <TableHeadCell>{text.columns.penalty}</TableHeadCell>
+                <TableHeadCell>{text.columns.attempt}</TableHeadCell>
+                <TableHeadCell>{text.columns.comment}</TableHeadCell>
               </tr>
             </thead>
             <tbody>

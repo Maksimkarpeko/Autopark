@@ -17,4 +17,10 @@ export const headerText = {
     avatarUrl: "",
     profileHref: "/teacher-profile",
   },
+  mechanic: {
+    name: "Волков И. П.",
+    role: "Главный механик",
+    avatarUrl: "",
+    profileHref: "/mechanic-profile",
+  },
 } as const;

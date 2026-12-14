@@ -1,7 +1,7 @@
 import { CalendarCheck } from "lucide-react";
 
 import { ExamSessionRow } from "@/entities/exam";
-import { Card, CardContent, CardHeader, CardTitle } from "@/shared/components";
+import { Card, CardContent, CardHeader, CardTitle, TableHeadCell } from "@/shared/components";
 
 import type { ExamSession } from "@/entities/exam";
 
@@ -35,18 +35,10 @@ export const ExamSessionsTable = ({
           <table className="w-full min-w-175 border-collapse text-left">
             <thead>
               <tr className="bg-slate-50">
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {columnLabels.dateTime}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {columnLabels.title}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {columnLabels.location}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {columnLabels.status}
-                </th>
+                <TableHeadCell>{columnLabels.dateTime}</TableHeadCell>
+                <TableHeadCell>{columnLabels.title}</TableHeadCell>
+                <TableHeadCell>{columnLabels.location}</TableHeadCell>
+                <TableHeadCell>{columnLabels.status}</TableHeadCell>
               </tr>
             </thead>
             <tbody>

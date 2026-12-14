@@ -1,6 +1,14 @@
 import { Bell, Clock3 } from "lucide-react";
 
-import { Badge, Button, Card, CardContent, CardHeader, CardTitle } from "@/shared/components";
+import {
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  TableHeadCell,
+} from "@/shared/components";
 
 import type { Retake } from "../types/teacher-results-types";
 
@@ -40,27 +48,13 @@ export const RetakesTable = ({ retakes }: RetakesTableProps) => {
           <table className="w-full min-w-275 border-collapse text-left">
             <thead>
               <tr className="bg-slate-50">
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.columns.student}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.columns.group}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.columns.topic}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.columns.firstAttempt}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.columns.retakeDate}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.columns.status}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.columns.action}
-                </th>
+                <TableHeadCell>{text.columns.student}</TableHeadCell>
+                <TableHeadCell>{text.columns.group}</TableHeadCell>
+                <TableHeadCell>{text.columns.topic}</TableHeadCell>
+                <TableHeadCell>{text.columns.firstAttempt}</TableHeadCell>
+                <TableHeadCell>{text.columns.retakeDate}</TableHeadCell>
+                <TableHeadCell>{text.columns.status}</TableHeadCell>
+                <TableHeadCell>{text.columns.action}</TableHeadCell>
               </tr>
             </thead>
             <tbody>

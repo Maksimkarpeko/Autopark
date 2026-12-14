@@ -1,13 +1,6 @@
-import { ChevronDown, RotateCcw, Search } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 
-import {
-  Button,
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-  Input,
-} from "@/shared/components";
+import { Button, FilterSelect, SearchField } from "@/shared/components";
 
 import { instructorSchedulePageText } from "../constants/instructor-schedule-page-text";
 
@@ -32,52 +25,17 @@ export const ScheduleFilters = ({
 
   return (
     <div className="grid gap-3 md:grid-cols-4">
-      <div className="relative">
-        <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-        <Input
-          value={search}
-          onChange={(event) => onSearchChange(event.target.value)}
-          placeholder={text.searchPlaceholder}
-          className="pl-9"
-        />
-      </div>
-
-      <DropdownMenu>
-        <DropdownMenuTrigger
-          render={
-            <Button type="button" variant="outline" size="sm" className="justify-between gap-2" />
-          }
-        >
-          {text.statusLabel} {status}
-          <ChevronDown size={14} />
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="start" className="w-56">
-          {[text.allStatuses, "ПРОВЕДЕНО", "ЗАПЛАНИРОВАНО", "ОТМЕНЕНО"].map((item) => (
-            <DropdownMenuItem key={item} onClick={() => onStatusChange(item)}>
-              {item}
-            </DropdownMenuItem>
-          ))}
-        </DropdownMenuContent>
-      </DropdownMenu>
-
-      <DropdownMenu>
-        <DropdownMenuTrigger
-          render={
-            <Button type="button" variant="outline" size="sm" className="justify-between gap-2" />
-          }
-        >
-          {text.locationLabel} {location}
-          <ChevronDown size={14} />
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="start" className="w-56">
-          {[text.allLocations, "Автодром «Северный»", "Маршрут ГАИ № 4"].map((item) => (
-            <DropdownMenuItem key={item} onClick={() => onLocationChange(item)}>
-              {item}
-            </DropdownMenuItem>
-          ))}
-        </DropdownMenuContent>
-      </DropdownMenu>
-
+      <SearchField value={search} onChange={onSearchChange} placeholder={text.searchPlaceholder} />
+      <FilterSelect
+        value={`${text.statusLabel} ${status}`}
+        options={[text.allStatuses, "ПРОВЕДЕНО", "ЗАПЛАНИРОВАНО", "ОТМЕНЕНО"]}
+        onChange={onStatusChange}
+      />
+      <FilterSelect
+        value={`${text.locationLabel} ${location}`}
+        options={[text.allLocations, "Автодром «Северный»", "Маршрут ГАИ № 4"]}
+        onChange={onLocationChange}
+      />
       <Button type="button" variant="outline" className="gap-2">
         <RotateCcw size={14} />
         {text.reset}

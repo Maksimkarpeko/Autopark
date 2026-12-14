@@ -8,6 +8,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
+  TableHeadCell,
 } from "@/shared/components";
 
 import type { StudentResult } from "../types/teacher-results-types";
@@ -45,30 +46,14 @@ export const ResultsTable = ({ results }: ResultsTableProps) => {
           <table className="w-full min-w-300 border-collapse text-left">
             <thead>
               <tr className="bg-slate-50">
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.columns.date}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.columns.student}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.columns.group}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.columns.check}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.columns.result}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.columns.status}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.columns.gai}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.columns.actions}
-                </th>
+                <TableHeadCell>{text.columns.date}</TableHeadCell>
+                <TableHeadCell>{text.columns.student}</TableHeadCell>
+                <TableHeadCell>{text.columns.group}</TableHeadCell>
+                <TableHeadCell>{text.columns.check}</TableHeadCell>
+                <TableHeadCell>{text.columns.result}</TableHeadCell>
+                <TableHeadCell>{text.columns.status}</TableHeadCell>
+                <TableHeadCell>{text.columns.gai}</TableHeadCell>
+                <TableHeadCell>{text.columns.actions}</TableHeadCell>
               </tr>
             </thead>
             <tbody>

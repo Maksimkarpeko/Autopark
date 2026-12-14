@@ -1,4 +1,4 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/shared/components";
+import { Card, CardContent, CardHeader, CardTitle, TableHeadCell } from "@/shared/components";
 
 import type { ConsumableRecord } from "../types/instructor-consumables-types";
 
@@ -29,21 +29,11 @@ export const ConsumablesHistoryTable = ({ records }: ConsumablesHistoryTableProp
           <table className="w-full min-w-200 border-collapse text-left">
             <thead>
               <tr className="bg-slate-50">
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.columns.material}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.columns.amount}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.columns.date}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.columns.mileage}
-                </th>
-                <th className="px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">
-                  {text.columns.comment}
-                </th>
+                <TableHeadCell>{text.columns.material}</TableHeadCell>
+                <TableHeadCell>{text.columns.amount}</TableHeadCell>
+                <TableHeadCell>{text.columns.date}</TableHeadCell>
+                <TableHeadCell>{text.columns.mileage}</TableHeadCell>
+                <TableHeadCell>{text.columns.comment}</TableHeadCell>
               </tr>
             </thead>
             <tbody>

@@ -1,6 +1,14 @@
 import { CheckCircle2, ShieldCheck } from "lucide-react";
 
-import { Badge, Card, CardContent, CardHeader, CardTitle } from "@/shared/components";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  InfoNote,
+  InfoRow,
+  StatusBadge,
+} from "@/shared/components";
 
 import type {
   QualificationData,
@@ -14,14 +22,7 @@ type QualificationCardProps = {
 
 export const QualificationCard = ({ data, text }: QualificationCardProps) => {
   const rows = [
-    {
-      label: text.statusLabel,
-      value: (
-        <Badge variant="secondary" className="bg-emerald-100 text-emerald-800">
-          {data.status}
-        </Badge>
-      ),
-    },
+    { label: text.statusLabel, value: <StatusBadge tone="success">{data.status}</StatusBadge> },
     { label: text.documentLabel, value: data.document },
     { label: text.validUntilLabel, value: data.validUntil },
     { label: text.signatureLabel, value: data.signature },
@@ -36,19 +37,17 @@ export const QualificationCard = ({ data, text }: QualificationCardProps) => {
 
       <CardContent className="space-y-0 px-4 py-2">
         {rows.map((row) => (
-          <div
+          <InfoRow
             key={row.label}
-            className="flex flex-wrap items-center gap-x-6 gap-y-1 border-b border-slate-100 py-3 last:border-b-0"
-          >
-            <span className="w-60 shrink-0 text-xs text-slate-500">{row.label}</span>
-            <span className="text-sm text-slate-900">{row.value}</span>
-          </div>
+            label={row.label}
+            value={row.value}
+            className="[&>span:first-child]:w-60"
+          />
         ))}
 
-        <div className="mt-2 flex items-start gap-2 rounded-lg border border-slate-200 bg-[#f4f4fc] px-4 py-3 text-xs leading-5 text-slate-600">
-          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-700" />
-          <span>{text.note}</span>
-        </div>
+        <InfoNote icon={CheckCircle2} tone="success" className="mt-2">
+          {text.note}
+        </InfoNote>
       </CardContent>
     </Card>
   );
