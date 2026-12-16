@@ -1,0 +1,2 @@
+ALTER TABLE students ADD COLUMN theory_hours_done  INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE students ADD COLUMN driving_hours_done INTEGER NOT NULL DEFAULT 0;

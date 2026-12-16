@@ -1,0 +1,8 @@
+bin/
+*.exe
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+.idea/
+.env
