@@ -6,3 +6,6 @@ bin/
 *.sqlite
 .idea/
 .env
+*.next
+*node_modules
+*tsconfig.tsbuildinfo
