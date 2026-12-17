@@ -28,6 +28,37 @@ func main() {
 	if err := db.QueryRow(`SELECT COUNT(1) FROM users WHERE email = ?`, studentEmail).Scan(&exists); err != nil {
 		log.Fatal(err)
 	}
+	// Справочники и уведомления безопасны для повторного запуска: на уже
+	// загруженной базе они просто не дублируются, в отличие от основного сида.
+	for _, m := range []struct {
+		name, unit, note string
+		stock, minStock  float64
+	}{
+		{"Масло моторное 5W-30", "л", "Для учебных автомобилей", 24, 6},
+		{"Фильтр масляный", "шт", "", 12, 3},
+		{"Тормозная жидкость DOT-4", "л", "", 8, 2},
+		{"Щётки стеклоочистителя", "шт", "", 16, 4},
+	} {
+		if _, err := db.Exec(`INSERT OR IGNORE INTO materials (name, unit, note, stock, min_stock)
+			VALUES (?, ?, ?, ?, ?)`, m.name, m.unit, m.note, m.stock, m.minStock); err != nil {
+			log.Fatal(err)
+		}
+	}
+	for role, text := range map[string]string{
+		"admin":     "Проверьте журнал действий за сегодня",
+		"teacher":   "Не забудьте отметить посещаемость и итоги экзамена",
+		"instructor": "Внесите результаты вождения и расход материалов",
+		"mechanic":  "Проверьте остатки материалов и доступность автомобилей",
+		"student":   "Ближайшее занятие и результаты экзамена доступны в расписании",
+	} {
+		if _, err := db.Exec(`INSERT INTO notifications (role, title, body, kind)
+			SELECT ?, 'Напоминание', ?, 'info'
+			WHERE NOT EXISTS (SELECT 1 FROM notifications WHERE role = ? AND title = 'Напоминание')`,
+			role, text, role); err != nil {
+			log.Fatal(err)
+		}
+	}
+
 	if exists > 0 {
 		log.Println("демо-данные уже загружены — пропускаю")
 		return

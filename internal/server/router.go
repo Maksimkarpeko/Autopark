@@ -3,6 +3,7 @@ package server
 import (
 	"net/http"
 
+	"autoschool/docs/swagger"
 	"autoschool/internal/handler"
 	"autoschool/internal/middleware"
 	"autoschool/internal/model"
@@ -12,7 +13,10 @@ import (
 
 func NewRouter(authH *handler.AuthHandler, studentH *handler.StudentHandler,
 	trainingH *handler.TrainingHandler, staffH *handler.StaffHandler,
-	vehicleH *handler.VehicleHandler, jwt *jwtutil.Manager) http.Handler {
+	vehicleH *handler.VehicleHandler, gradingH *handler.GradingHandler,
+	notificationH *handler.NotificationHandler, auditH *handler.AuditHandler,
+	materialH *handler.MaterialHandler, jwt *jwtutil.Manager,
+	auditMW func(http.Handler) http.Handler) http.Handler {
 	mux := http.NewServeMux()
 
 	auth := middleware.Auth(jwt)                             // только с токеном
@@ -119,6 +123,26 @@ func NewRouter(authH *handler.AuthHandler, studentH *handler.StudentHandler,
 	mux.Handle("PUT /api/v1/lessons/{kind}/{id}/reschedule", lessonStaff(trainingH.RescheduleLesson))
 	mux.Handle("POST /api/v1/lessons/{kind}/{id}/cancel", lessonStaff(trainingH.CancelLesson))
 
+	// Посещаемость: преподаватель — теория, инструктор — практика, администратор — всё
+	mux.Handle("GET /api/v1/lessons/{kind}/{id}/attendance", lessonStaff(gradingH.Attendance))
+	mux.Handle("PUT /api/v1/lessons/{kind}/{id}/attendance", lessonStaff(gradingH.SaveAttendance))
+
+	// Результаты обучения: те же роли и ограничения по виду занятия
+	mux.Handle("GET /api/v1/results", lessonStaff(gradingH.Results))
+	mux.Handle("POST /api/v1/results", lessonStaff(gradingH.CreateResult))
+	mux.Handle("PUT /api/v1/results/{id}", lessonStaff(gradingH.UpdateResult))
+	mux.Handle("DELETE /api/v1/results/{id}", lessonStaff(gradingH.DeleteResult))
+
+	// Экзамены: администратор организует, преподаватель/инструктор вносят итоги и пересдачи
+	mux.Handle("GET /api/v1/exams", lessonStaff(gradingH.Exams))
+	mux.Handle("POST /api/v1/exams", adminOnly(gradingH.CreateExam))
+	mux.Handle("GET /api/v1/exams/{id}", lessonStaff(gradingH.Exam))
+	mux.Handle("PUT /api/v1/exams/{id}", adminOnly(gradingH.UpdateExam))
+	mux.Handle("DELETE /api/v1/exams/{id}", adminOnly(gradingH.CancelExam))
+	mux.Handle("GET /api/v1/exams/{id}/results", lessonStaff(gradingH.ExamResults))
+	mux.Handle("POST /api/v1/exams/{id}/results", lessonStaff(gradingH.RecordExamResult))
+	mux.Handle("DELETE /api/v1/exam-results/{id}", adminOnly(gradingH.DeleteExamResult))
+
 	mux.Handle("GET /api/v1/employees", staffOnly(staffH.List))
 	mux.Handle("GET /api/v1/employees/structure", staffOnly(staffH.Structure))
 	mux.Handle("POST /api/v1/employees", staffOnly(staffH.Create))
@@ -128,5 +152,31 @@ func NewRouter(authH *handler.AuthHandler, studentH *handler.StudentHandler,
 	mux.Handle("POST /api/v1/employees/{id}/account", staffOnly(staffH.CreateAccount))
 	mux.Handle("DELETE /api/v1/employees/{id}", staffOnly(staffH.Delete))
 
-	return middleware.Chain(mux, middleware.Logger, middleware.CORS)
+	// Уведомления: читает любой авторизованный пользователь; создают admin/hr
+	mux.Handle("GET /api/v1/notifications", auth(http.HandlerFunc(notificationH.List)))
+	mux.Handle("GET /api/v1/notifications/unread-count", auth(http.HandlerFunc(notificationH.UnreadCount)))
+	mux.Handle("POST /api/v1/notifications/{id}/read", auth(http.HandlerFunc(notificationH.MarkRead)))
+	mux.Handle("POST /api/v1/notifications/read-all", auth(http.HandlerFunc(notificationH.MarkAllRead)))
+	mux.Handle("POST /api/v1/notifications", guard(model.RoleAdmin, model.RoleHR)(notificationH.Create))
+
+	// Журнал действий: только администратор
+	mux.Handle("GET /api/v1/audit-log", adminOnly(auditH.List))
+	mux.Handle("GET /api/v1/audit-log/{id}", adminOnly(auditH.Get))
+
+	// Материалы и расход: admin, instructor, mechanic (создание/редактирование — admin)
+	materialsRead := guard(model.RoleAdmin, model.RoleInstructor, model.RoleMechanic)
+	materialsReport := guard(model.RoleAdmin, model.RoleMechanic)
+	mux.Handle("GET /api/v1/materials", materialsRead(materialH.List))
+	mux.Handle("GET /api/v1/materials/report", materialsReport(materialH.Report))
+	mux.Handle("GET /api/v1/materials/{id}", materialsRead(materialH.Get))
+	mux.Handle("POST /api/v1/materials", adminOnly(materialH.Create))
+	mux.Handle("PUT /api/v1/materials/{id}", adminOnly(materialH.Update))
+	mux.Handle("GET /api/v1/material-usage", materialsRead(materialH.Usage))
+	mux.Handle("POST /api/v1/material-usage", materialsRead(materialH.CreateUsage))
+	mux.Handle("GET /api/v1/vehicles/utilization", materialsReport(materialH.VehicleUtilization))
+
+	// Интерактивная документация API: /swagger/ и /swagger/openapi.yaml
+	swagger.Register(mux)
+
+	return middleware.Chain(mux, auditMW, middleware.Logger, middleware.CORS)
 }
