@@ -8,7 +8,6 @@ import { Label, Button, Input } from "@/shared/components";
 
 import type { SignUpFormValues } from "../schema/sign-up-schema";
 
-import { mockAuth } from "../../api/mock-auth";
 
 export const SignUpForm = () => {
   const route = useRouter();
@@ -28,9 +27,7 @@ export const SignUpForm = () => {
 
   const onRegistrationSubmit = async (data: SignUpFormValues) => {
     console.log("Registration:", data);
-    await mockAuth("User");
     route.push("/user-profile");
-    // TODO: API request for registration
   };
 
   return (

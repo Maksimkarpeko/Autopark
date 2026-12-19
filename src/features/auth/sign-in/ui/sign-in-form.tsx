@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 
 import { signInText } from "@/features/auth";
-import { mockAuth } from "@/features/auth/api/mock-auth";
 import { Label, Input, Button } from "@/shared/components";
 
 import type { SignInFormValues } from "../schema/sign-in-schema";
@@ -27,7 +26,6 @@ export const SignInForm = () => {
   });
 
   const onLoginSubmit = async (data: SignInFormValues) => {
-    await mockAuth("Teacher");
 
     console.log("Login:", data);
 
