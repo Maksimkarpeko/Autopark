@@ -89,6 +89,14 @@ tags:
     description: Автомобили и техобслуживание
   - name: Sites
     description: Учебные площадки
+  - name: Grading
+    description: Посещаемость, результаты, экзамены и пересдачки
+  - name: Notifications
+    description: Уведомления для всех ролей
+  - name: Audit
+    description: Журнал действий (администратор)
+  - name: Materials
+    description: Материалы, расход и загрузка автомобилей
 
 paths:
   /api/v1/health:
@@ -1985,6 +1993,857 @@ paths:
         '500':
           $ref: '#/components/responses/Internal'
 
+  /api/v1/lessons/{kind}/{id}/attendance:
+    parameters:
+      - $ref: '#/components/parameters/KindParam'
+      - $ref: '#/components/parameters/IdParam'
+    get:
+      tags: [Grading]
+      summary: Посещаемость занятия
+      description: >-
+        `admin`, `teacher` (свои лекции), `instructor` (своё вождение).
+        Возвращает отметки всех учащихся группы для лекции или учащегося для практики.
+      operationId: lessonAttendance
+      responses:
+        '200':
+          description: Отметки
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AttendanceListResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+    put:
+      tags: [Grading]
+      summary: Отметить посещаемость
+      description: >-
+        Преподаватель отмечает теорию, инструктор — практику, администратор — любое
+        занятие. Повторная отметка обновляет существующую. Статусы: `present`,
+        `absent_excused` (с причиной), `absent`. Учащийся лекции должен входить в группу.
+      operationId: saveAttendance
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AttendanceRequest'
+            example:
+              items:
+                - studentId: 1
+                  status: present
+                - studentId: 2
+                  status: absent_excused
+                  reason: Справка от врача
+      responses:
+        '200':
+          description: Обновлённые отметки
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AttendanceListResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+
+  /api/v1/results:
+    get:
+      tags: [Grading]
+      summary: Результаты обучения (сотрудники)
+      description: >-
+        `admin` — все; `teacher` — результаты учащихся своих групп (theory);
+        `instructor` — своих учащихся (practice).
+      operationId: staffResults
+      parameters:
+        - name: studentId
+          in: query
+          schema: {type: integer, format: int64}
+        - name: kind
+          in: query
+          schema: {type: string, enum: [theory, practice]}
+        - $ref: '#/components/parameters/FromParam'
+        - $ref: '#/components/parameters/ToParam'
+        - $ref: '#/components/parameters/PageParam'
+        - $ref: '#/components/parameters/PageSizeParam'
+      responses:
+        '200':
+          description: Результаты
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultListResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/Internal'
+    post:
+      tags: [Grading]
+      summary: Внести результат обучения
+      description: >-
+        `teacher` — теорию, `instructor` — практику, `admin` — любое. Именно эта запись
+        появляется на экране учащегося в разделе «Результаты» — вместо данных seed.
+      operationId: createResult
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResultRequest'
+            example:
+              studentId: 1
+              kind: theory
+              lessonId: 48
+              date: '2026-12-18'
+              title: 'Контрольный тест: «Знаки приоритета»'
+              subtitle: Раздел 3 ПДД
+              outcome: passed
+              grade: 20 из 20
+              comment: Без ошибок
+      responses:
+        '201':
+          description: Результат внесён
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+
+  /api/v1/results/{id}:
+    parameters:
+      - $ref: '#/components/parameters/IdParam'
+    put:
+      tags: [Grading]
+      summary: Изменить результат обучения
+      description: Те же ограничения по роли и виду, что при создании.
+      operationId: updateResult
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResultRequest'
+      responses:
+        '200':
+          description: Обновлённый результат
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+    delete:
+      tags: [Grading]
+      summary: Удалить результат обучения
+      operationId: deleteResult
+      responses:
+        '204':
+          description: Результат удалён
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+
+  /api/v1/exams:
+    get:
+      tags: [Grading]
+      summary: Список экзаменов (сотрудники)
+      description: '`admin` — все, `teacher` — экзамены своих групп, `instructor` — группы своих учащихся.'
+      operationId: staffExams
+      parameters:
+        - name: groupId
+          in: query
+          schema: {type: integer, format: int64}
+        - name: kind
+          in: query
+          schema:
+            type: string
+            enum: [internal_theory, internal_practical, gai]
+        - name: status
+          in: query
+          schema: {type: string, enum: [planned, done, cancelled]}
+        - $ref: '#/components/parameters/FromParam'
+        - $ref: '#/components/parameters/ToParam'
+        - $ref: '#/components/parameters/PageParam'
+        - $ref: '#/components/parameters/PageSizeParam'
+      responses:
+        '200':
+          description: Экзамены
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExamListResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/Internal'
+    post:
+      tags: [Grading]
+      summary: Организовать экзамен
+      description: Только `admin`. Создаёт экзамен группы; статус по умолчанию `planned`, время прибытия — 15 минут.
+      operationId: createExam
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExamRequest'
+            example:
+              groupId: 1
+              kind: internal_theory
+              title: Внутренний теоретический экзамен
+              shortTitle: Теория ПДД
+              date: '2027-01-10'
+              startTime: '10:00'
+              location: Класс № 1
+              questionsCount: 20
+              maxErrors: 1
+      responses:
+        '201':
+          description: Экзамен создан
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffExamResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+
+  /api/v1/exams/{id}:
+    parameters:
+      - $ref: '#/components/parameters/IdParam'
+    get:
+      tags: [Grading]
+      summary: Карточка экзамена с итогами
+      description: '`admin`, `teacher`, `instructor` — в рамках своих групп.'
+      operationId: staffExam
+      responses:
+        '200':
+          description: Экзамен и все попытки
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExamDetailResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+    put:
+      tags: [Grading]
+      summary: Изменить экзамен
+      description: Только `admin`. Проведённый экзамен менять нельзя (`409 EXAM_NOT_EDITABLE`).
+      operationId: updateExam
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExamRequest'
+      responses:
+        '200':
+          description: Обновлённый экзамен
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffExamResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/Internal'
+    delete:
+      tags: [Grading]
+      summary: Отменить экзамен
+      description: Только `admin`. Статус становится `cancelled` (запись не удаляется).
+      operationId: cancelExam
+      responses:
+        '200':
+          description: Отменённый экзамен
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffExamResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/Internal'
+
+  /api/v1/exams/{id}/results:
+    parameters:
+      - $ref: '#/components/parameters/IdParam'
+    get:
+      tags: [Grading]
+      summary: Итоги экзамена по учащимся
+      description: Все попытки (включая пересдачки) по экзамену.
+      operationId: examResults
+      responses:
+        '200':
+          description: Попытки
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExamResultListResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+    post:
+      tags: [Grading]
+      summary: Внести итог экзамена или пересдачи
+      description: >-
+        `teacher` — только `internal_theory`, `instructor` — только `internal_practical`,
+        `admin` — любой вид. Повторный вызов для учащегося, который не сдал, автоматически
+        создаёт следующую попытку (`attemptNo` увеличивается). После сдачи пересдача
+        запрещена (`409 ALREADY_PASSED`). Первая попытка переводит экзамен в статус `done`.
+      operationId: recordExamResult
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExamResultRequest'
+            example:
+              studentId: 1
+              outcome: passed
+              score: 19 из 20
+      responses:
+        '201':
+          description: Попытка записана
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExamResultResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: Экзамен уже сдан или отменён
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/Internal'
+
+  /api/v1/exam-results/{id}:
+    parameters:
+      - $ref: '#/components/parameters/IdParam'
+    delete:
+      tags: [Grading]
+      summary: Удалить запись об итоге экзамена
+      description: Только `admin`.
+      operationId: deleteExamResult
+      responses:
+        '204':
+          description: Запись удалена
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+
+  /api/v1/notifications:
+    get:
+      tags: [Notifications]
+      summary: Мои уведомления
+      description: >-
+        Любая авторизованная роль. Персональные уведомления и рассылки по роли.
+        `unreadOnly=1` — только непрочитанные.
+      operationId: listNotifications
+      parameters:
+        - name: unreadOnly
+          in: query
+          schema: {type: boolean, default: false}
+        - $ref: '#/components/parameters/PageParam'
+        - $ref: '#/components/parameters/PageSizeParam'
+      responses:
+        '200':
+          description: Уведомления
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationPage'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/Internal'
+    post:
+      tags: [Notifications]
+      summary: Создать уведомление
+      description: Только `admin` и `hr`. Нужно указать либо `userId`, либо `role` (рассылка).
+      operationId: createNotification
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateNotificationRequest'
+            example:
+              role: student
+              title: Экзамен
+              body: Ближайший экзамен перенесён на 10:00
+              kind: info
+      responses:
+        '201':
+          description: Уведомление создано
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/Internal'
+
+  /api/v1/notifications/unread-count:
+    get:
+      tags: [Notifications]
+      summary: Число непрочитанных
+      operationId: unreadCount
+      responses:
+        '200':
+          description: Количество
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnreadCountResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/Internal'
+
+  /api/v1/notifications/{id}/read:
+    parameters:
+      - $ref: '#/components/parameters/IdParam'
+    post:
+      tags: [Notifications]
+      summary: Отметить уведомление прочитанным
+      operationId: markNotificationRead
+      responses:
+        '200':
+          description: Обновлённое уведомление
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+
+  /api/v1/notifications/read-all:
+    post:
+      tags: [Notifications]
+      summary: Отметить все уведомления прочитанными
+      operationId: markAllNotificationsRead
+      responses:
+        '204':
+          description: Все уведомления прочитаны
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/Internal'
+
+  /api/v1/audit-log:
+    get:
+      tags: [Audit]
+      summary: Журнал действий
+      description: >-
+        Только `admin`. Запись создаётся при каждом успешном изменении данных
+        (POST/PUT/DELETE), тела запросов не сохраняются. Фильтры: actorId, action,
+        entity, from, to.
+      operationId: auditLog
+      parameters:
+        - name: actorId
+          in: query
+          schema: {type: integer, format: int64}
+        - name: action
+          in: query
+          description: HTTP-метод, например POST
+          schema: {type: string}
+        - name: entity
+          in: query
+          description: Первый сегмент пути, например materials
+          schema: {type: string}
+        - $ref: '#/components/parameters/FromParam'
+        - $ref: '#/components/parameters/ToParam'
+        - $ref: '#/components/parameters/PageParam'
+        - $ref: '#/components/parameters/PageSizeParam'
+      responses:
+        '200':
+          description: Записи журнала
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuditPage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/Internal'
+
+  /api/v1/audit-log/{id}:
+    parameters:
+      - $ref: '#/components/parameters/IdParam'
+    get:
+      tags: [Audit]
+      summary: Запись журнала
+      description: Только `admin`.
+      operationId: auditEntry
+      responses:
+        '200':
+          description: Запись
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuditResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+
+  /api/v1/materials:
+    get:
+      tags: [Materials]
+      summary: Материалы и остатки
+      description: '`admin`, `instructor`, `mechanic`. `lowStock` — остаток ниже минимума.'
+      operationId: listMaterials
+      parameters:
+        - $ref: '#/components/parameters/SearchParam'
+        - $ref: '#/components/parameters/PageParam'
+        - $ref: '#/components/parameters/PageSizeParam'
+      responses:
+        '200':
+          description: Материалы
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MaterialPage'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/Internal'
+    post:
+      tags: [Materials]
+      summary: Добавить материал
+      description: Только `admin`. Название должно быть уникальным.
+      operationId: createMaterial
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MaterialRequest'
+            example:
+              name: Масло моторное 5W-30
+              unit: л
+              stock: 24
+              minStock: 6
+              note: Для учебных автомобилей
+      responses:
+        '201':
+          description: Материал добавлен
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MaterialResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/Internal'
+
+  /api/v1/materials/report:
+    get:
+      tags: [Materials]
+      summary: Отчёт по материалам
+      description: Только `admin` и `mechanic`. Остатки на начало/конец периода и расход.
+      operationId: materialsReport
+      parameters:
+        - $ref: '#/components/parameters/FromParam'
+        - $ref: '#/components/parameters/ToParam'
+      responses:
+        '200':
+          description: Отчёт
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MaterialReportResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/Internal'
+
+  /api/v1/materials/{id}:
+    parameters:
+      - $ref: '#/components/parameters/IdParam'
+    get:
+      tags: [Materials]
+      summary: Карточка материала
+      description: '`admin`, `instructor`, `mechanic`.'
+      operationId: getMaterial
+      responses:
+        '200':
+          description: Материал
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MaterialResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+    put:
+      tags: [Materials]
+      summary: Редактировать материал
+      description: Только `admin`.
+      operationId: updateMaterial
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MaterialRequest'
+      responses:
+        '200':
+          description: Обновлённый материал
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MaterialResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/Internal'
+
+  /api/v1/material-usage:
+    get:
+      tags: [Materials]
+      summary: Журнал расхода материалов
+      description: >-
+        `admin`, `mechanic` — весь журнал; `instructor` — только свои записи.
+        Фильтры: from, to, materialId, vehicleId.
+      operationId: materialUsage
+      parameters:
+        - $ref: '#/components/parameters/FromParam'
+        - $ref: '#/components/parameters/ToParam'
+        - name: materialId
+          in: query
+          schema: {type: integer, format: int64}
+        - name: vehicleId
+          in: query
+          schema: {type: integer, format: int64}
+        - $ref: '#/components/parameters/PageParam'
+        - $ref: '#/components/parameters/PageSizeParam'
+      responses:
+        '200':
+          description: Расход
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MaterialUsagePage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/Internal'
+    post:
+      tags: [Materials]
+      summary: Внести расход материала
+      description: >-
+        `instructor` и `mechanic` (и `admin`). Списание и уменьшение остатка идут в одной
+        транзакции: при нехватке — `400 VALIDATION_ERROR`. Инструктор обязан указать
+        `vehicleId`, дата не может быть в будущем.
+      operationId: createMaterialUsage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MaterialUsageRequest'
+            example:
+              materialId: 1
+              vehicleId: 1
+              amount: 2.5
+              note: Плановое ТО
+              usedAt: '2026-12-19'
+      responses:
+        '201':
+          description: Расход внесён
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MaterialUsageResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+
+  /api/v1/vehicles/utilization:
+    get:
+      tags: [Materials]
+      summary: Загрузка и доступность автомобилей
+      description: >-
+        Только `admin` и `mechanic`. `plannedHours` — часы вождений за период без отменённых,
+        `doneHours` — проведённые с отметкой «присутствовал», `usagePercent` =
+        plannedHours / (дни периода × 8 ч) × 100, `available` = статус `active`.
+      operationId: vehicleUtilization
+      parameters:
+        - $ref: '#/components/parameters/FromParam'
+        - $ref: '#/components/parameters/ToParam'
+      responses:
+        '200':
+          description: Загрузка по автомобилям
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VehicleUtilizationResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/Internal'
+
 components:
   securitySchemes:
     bearerAuth:
@@ -2852,3 +3711,330 @@ components:
         total: {type: integer}
         page: {type: integer}
         pageSize: {type: integer}
+
+    AttendanceMark:
+      type: object
+      required: [studentId, status]
+      properties:
+        studentId: {type: integer, format: int64}
+        status: {type: string, enum: [present, absent_excused, absent]}
+        reason: {type: string, description: Причина пропуска}
+        comment: {type: string}
+    AttendanceRequest:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: {$ref: '#/components/schemas/AttendanceMark'}
+    AttendanceItem:
+      type: object
+      properties:
+        studentId: {type: integer, format: int64}
+        studentName: {type: string}
+        status: {type: string, enum: [present, absent_excused, absent]}
+        reason: {type: string, nullable: true}
+        comment: {type: string, nullable: true}
+        markedAt: {type: string, format: date-time, nullable: true}
+    AttendanceListResponse:
+      type: object
+      properties:
+        lessonId: {type: integer, format: int64}
+        kind: {type: string, enum: [theory, practice]}
+        items:
+          type: array
+          items: {$ref: '#/components/schemas/AttendanceItem'}
+
+    ResultRequest:
+      type: object
+      required: [studentId, kind, date, title, outcome]
+      properties:
+        studentId: {type: integer, format: int64}
+        kind: {type: string, enum: [theory, practice]}
+        lessonId: {type: integer, format: int64, description: Идентификатор занятия theory/practice}
+        date: {type: string, format: date}
+        title: {type: string}
+        subtitle: {type: string}
+        outcome: {type: string, enum: [passed, failed, pending]}
+        grade: {type: string, example: 20 из 20}
+        comment: {type: string}
+    ResultResponse:
+      type: object
+      properties:
+        id: {type: integer, format: int64}
+        studentId: {type: integer, format: int64}
+        studentName: {type: string}
+        kind: {type: string, enum: [theory, practice]}
+        lessonId: {type: integer, format: int64, nullable: true}
+        date: {type: string, format: date}
+        title: {type: string}
+        subtitle: {type: string, nullable: true}
+        outcome: {type: string, enum: [passed, failed, pending]}
+        grade: {type: string, nullable: true}
+        comment: {type: string, nullable: true}
+        recordedAt: {type: string, format: date-time, nullable: true}
+    ResultListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items: {$ref: '#/components/schemas/ResultResponse'}
+        total: {type: integer}
+        page: {type: integer}
+        pageSize: {type: integer}
+
+    ExamRequest:
+      type: object
+      required: [groupId, kind, title, shortTitle, date, startTime]
+      properties:
+        groupId: {type: integer, format: int64}
+        kind: {type: string, enum: [internal_theory, internal_practical, gai]}
+        title: {type: string}
+        shortTitle: {type: string}
+        summary: {type: string}
+        description: {type: string}
+        stage: {type: string}
+        session: {type: string}
+        date: {type: string, format: date}
+        startTime: {type: string, example: '10:00'}
+        location: {type: string}
+        locationNote: {type: string}
+        questionsCount: {type: integer, nullable: true}
+        maxErrors: {type: integer, nullable: true}
+        arrivalMinutes: {type: integer, default: 15}
+        commissionChair: {type: string}
+        notice: {type: string}
+        status: {type: string, enum: [planned, done, cancelled], default: planned}
+    StaffExamResponse:
+      type: object
+      properties:
+        id: {type: integer, format: int64}
+        groupId: {type: integer, format: int64}
+        groupName: {type: string}
+        studentsCount: {type: integer}
+        kind: {type: string, enum: [internal_theory, internal_practical, gai]}
+        title: {type: string}
+        shortTitle: {type: string}
+        summary: {type: string, nullable: true}
+        description: {type: string, nullable: true}
+        stage: {type: string, nullable: true}
+        session: {type: string, nullable: true}
+        date: {type: string, format: date}
+        startTime: {type: string}
+        location: {type: string, nullable: true}
+        locationNote: {type: string, nullable: true}
+        questionsCount: {type: integer, nullable: true}
+        maxErrors: {type: integer, nullable: true}
+        arrivalMinutes: {type: integer}
+        commissionChair: {type: string, nullable: true}
+        notice: {type: string, nullable: true}
+        status: {type: string, enum: [planned, done, cancelled]}
+        resultsCount: {type: integer}
+    ExamListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items: {$ref: '#/components/schemas/StaffExamResponse'}
+        total: {type: integer}
+        page: {type: integer}
+        pageSize: {type: integer}
+    ExamDetailResponse:
+      type: object
+      properties:
+        exam: {$ref: '#/components/schemas/StaffExamResponse'}
+        results:
+          type: array
+          items: {$ref: '#/components/schemas/ExamResultResponse'}
+    ExamResultRequest:
+      type: object
+      required: [studentId, outcome]
+      properties:
+        studentId: {type: integer, format: int64}
+        outcome: {type: string, enum: [passed, failed]}
+        score: {type: string, example: 19 из 20}
+        comment: {type: string}
+    ExamResultResponse:
+      type: object
+      properties:
+        id: {type: integer, format: int64}
+        examId: {type: integer, format: int64}
+        studentId: {type: integer, format: int64}
+        studentName: {type: string}
+        attemptNo: {type: integer, description: Номер попытки; 2 и больше — пересдача}
+        outcome: {type: string, enum: [passed, failed]}
+        score: {type: string, nullable: true}
+        comment: {type: string, nullable: true}
+        recordedAt: {type: string, format: date-time, nullable: true}
+    ExamResultListResponse:
+      type: object
+      properties:
+        examId: {type: integer, format: int64}
+        items:
+          type: array
+          items: {$ref: '#/components/schemas/ExamResultResponse'}
+
+    CreateNotificationRequest:
+      type: object
+      required: [title, body]
+      properties:
+        userId: {type: integer, format: int64, nullable: true, description: Персональное уведомление}
+        role:
+          type: string
+          nullable: true
+          description: Рассылка по роли (взаимоисключающе с userId)
+          enum: [student, teacher, instructor, admin, hr, mechanic]
+        title: {type: string}
+        body: {type: string}
+        kind: {type: string, default: info, maxLength: 32}
+    NotificationResponse:
+      type: object
+      properties:
+        id: {type: integer, format: int64}
+        userId: {type: integer, format: int64, nullable: true}
+        role: {type: string, nullable: true}
+        title: {type: string}
+        body: {type: string}
+        kind: {type: string}
+        isRead: {type: boolean}
+        createdAt: {type: string, format: date-time}
+        readAt: {type: string, format: date-time, nullable: true}
+    NotificationPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items: {$ref: '#/components/schemas/NotificationResponse'}
+        total: {type: integer}
+        page: {type: integer}
+        pageSize: {type: integer}
+    UnreadCountResponse:
+      type: object
+      properties:
+        count: {type: integer}
+
+    AuditResponse:
+      type: object
+      properties:
+        id: {type: integer, format: int64}
+        userId: {type: integer, format: int64, nullable: true}
+        role: {type: string, nullable: true}
+        action: {type: string, description: HTTP-метод}
+        entity: {type: string, nullable: true}
+        entityId: {type: integer, format: int64, nullable: true}
+        path: {type: string, nullable: true}
+        status: {type: integer}
+        ip: {type: string, nullable: true}
+        details: {type: string, nullable: true}
+        createdAt: {type: string, format: date-time}
+    AuditPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items: {$ref: '#/components/schemas/AuditResponse'}
+        total: {type: integer}
+        page: {type: integer}
+        pageSize: {type: integer}
+
+    MaterialRequest:
+      type: object
+      required: [name, unit]
+      properties:
+        name: {type: string}
+        unit: {type: string, example: л}
+        stock: {type: number, format: double, default: 0}
+        minStock: {type: number, format: double, default: 0}
+        note: {type: string}
+    MaterialResponse:
+      type: object
+      properties:
+        id: {type: integer, format: int64}
+        name: {type: string}
+        unit: {type: string}
+        stock: {type: number, format: double}
+        minStock: {type: number, format: double}
+        note: {type: string, nullable: true}
+        lowStock: {type: boolean, description: stock < minStock}
+        usedTotal: {type: number, format: double, description: Расход за всё время}
+    MaterialPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items: {$ref: '#/components/schemas/MaterialResponse'}
+        total: {type: integer}
+        page: {type: integer}
+        pageSize: {type: integer}
+    MaterialUsageRequest:
+      type: object
+      required: [materialId, amount]
+      properties:
+        materialId: {type: integer, format: int64}
+        vehicleId: {type: integer, format: int64, nullable: true, description: Обязателен для инструктора}
+        amount: {type: number, format: double, exclusiveMinimum: 0}
+        note: {type: string}
+        usedAt: {type: string, format: date, description: По умолчанию сегодня; будущие даты запрещены}
+    MaterialUsageResponse:
+      type: object
+      properties:
+        id: {type: integer, format: int64}
+        materialId: {type: integer, format: int64}
+        materialName: {type: string}
+        vehicleId: {type: integer, format: int64, nullable: true}
+        vehiclePlate: {type: string, nullable: true}
+        employeeId: {type: integer, format: int64, nullable: true}
+        employeeName: {type: string, nullable: true}
+        amount: {type: number, format: double}
+        note: {type: string, nullable: true}
+        usedAt: {type: string, format: date}
+        createdAt: {type: string, format: date-time}
+    MaterialUsagePage:
+      type: object
+      properties:
+        items:
+          type: array
+          items: {$ref: '#/components/schemas/MaterialUsageResponse'}
+        total: {type: integer}
+        page: {type: integer}
+        pageSize: {type: integer}
+    MaterialReportItem:
+      type: object
+      properties:
+        materialId: {type: integer, format: int64}
+        name: {type: string}
+        unit: {type: string}
+        openingBalance: {type: number, format: double}
+        used: {type: number, format: double}
+        endingBalance: {type: number, format: double}
+        minStock: {type: number, format: double}
+    MaterialReportResponse:
+      type: object
+      properties:
+        from: {type: string, format: date}
+        to: {type: string, format: date}
+        items:
+          type: array
+          items: {$ref: '#/components/schemas/MaterialReportItem'}
+        totalUsed: {type: number, format: double}
+    VehicleUtilizationItem:
+      type: object
+      properties:
+        vehicleId: {type: integer, format: int64}
+        plate: {type: string}
+        model: {type: string}
+        status: {type: string, enum: [active, maintenance, retired]}
+        instructorName: {type: string, nullable: true}
+        lessonsCount: {type: integer}
+        plannedHours: {type: number, format: double}
+        doneHours: {type: number, format: double}
+        usagePercent: {type: integer, description: Может превышать 100}
+        available: {type: boolean, description: status == active}
+    VehicleUtilizationResponse:
+      type: object
+      properties:
+        from: {type: string, format: date}
+        to: {type: string, format: date}
+        items:
+          type: array
+          items: {$ref: '#/components/schemas/VehicleUtilizationItem'}
